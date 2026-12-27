@@ -1,0 +1,663 @@
+.mysocial-page {
+    min-height: 100vh;
+    padding: 65px;
+    box-sizing: border-box;
+    background: #08060d;
+    color: #f5edff;
+}
+
+.mysocial-loading {
+    padding: 40px;
+    color: #c084fc;
+    background: #08060d;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+/* PROFILE HEADER */
+
+.mysocial-header {
+    background: #120b1b;
+    border: 1px solid #49305f;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 35px rgba(100, 33, 181, 0.12);
+}
+
+.mysocial-cover {
+    height: 150px;
+    background: linear-gradient(
+        120deg,
+        #281537,
+        #6421b5,
+        #a044e8,
+        #d05bdb
+    );
+}
+
+.mysocial-user {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 0 25px 20px;
+    flex-wrap: wrap;
+}
+
+.mysocial-avatar {
+    width: 100px;
+    height: 100px;
+    margin-top: -50px;
+    border-radius: 50%;
+    border: 5px solid #120b1b;
+    object-fit: cover;
+    background: #6421b5;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+.mysocial-avatar-default {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 38px;
+    font-weight: 800;
+}
+
+.mysocial-user-info {
+    flex: 1;
+    min-width: 180px;
+}
+
+.mysocial-user-info h2 {
+    margin: 8px 0;
+    font-size: 25px;
+    color: #f5edff;
+}
+
+.mysocial-user-info p {
+    color: #c7b7d5;
+    margin: 5px 0 10px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.mysocial-account-type {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: #281537;
+    color: #c084fc;
+    font-size: 12px;
+}
+
+/* EDIT PROFILE BUTTON */
+
+.mysocial-profile-button {
+    background: linear-gradient(135deg, #6421b5, #a044e8);
+    color: #fff;
+    border: 1px solid #c084fc;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 16px rgba(160, 68, 232, 0.35);
+    transition: all 0.3s ease;
+    white-space: normal;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.mysocial-profile-button:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, #a044e8, #d05bdb);
+    box-shadow: 0 8px 22px rgba(160, 68, 232, 0.55);
+}
+
+/* PROFILE STATS */
+
+.mysocial-stats {
+    display: flex;
+    gap: 0;
+    border-top: 1px solid #352044;
+    padding: 18px 25px;
+}
+
+.mysocial-stats div {
+    flex: 1;
+    text-align: center;
+    border-right: 1px solid #352044;
+}
+
+.mysocial-stats div:last-child {
+    border-right: 0;
+}
+
+.mysocial-stats h3 {
+    margin: 0;
+    color: #c084fc;
+    font-size: 23px;
+}
+
+.mysocial-stats p {
+    margin: 5px 0 0;
+    color: #c7b7d5;
+    font-size: 14px;
+}
+
+/* POSTS */
+
+.mysocial-post-section {
+    max-width: 850px;
+    width: 100%;
+    margin: auto;
+}
+
+.mysocial-post-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.mysocial-post-heading h2 {
+    font-size: 24px;
+    color: #f5edff;
+    margin: 0;
+}
+
+.mysocial-create-button {
+    padding: 11px 18px;
+    border: 1px solid #c084fc;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #6421b5, #a044e8);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.mysocial-create-button:hover {
+    box-shadow: 0 0 15px rgba(160, 68, 232, 0.4);
+    transform: translateY(-2px);
+}
+
+/* POST CARD */
+
+.mysocial-post {
+    background: #120b1b;
+    border: 1px solid #49305f;
+    border-radius: 15px;
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+.mysocial-post-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.mysocial-post-avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6421b5, #d05bdb);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 19px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.mysocial-post-top h3 {
+    margin: 0 0 5px;
+    font-size: 16px;
+    color: #f5edff;
+}
+
+.mysocial-post-top p {
+    margin: 0;
+    font-size: 12px;
+    color: #c7b7d5;
+}
+
+.mysocial-post-type {
+    display: inline-block;
+    color: #c084fc;
+    background: #281537;
+    border-radius: 5px;
+    padding: 5px 10px;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.mysocial-post-title {
+    margin: 5px 0 10px;
+    color: #f5edff;
+}
+
+.mysocial-post-text {
+    color: #e5d9f0;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.mysocial-post-image {
+    width: 100%;
+    max-height: 450px;
+    object-fit: contain;
+    border-radius: 10px;
+    margin-top: 12px;
+    background: #08060d;
+}
+
+/* LIKE COMMENT SHARE */
+
+.mysocial-post-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 8px;
+    border-top: 1px solid #352044;
+    border-bottom: 1px solid #352044;
+    margin-top: 18px;
+    padding: 10px 0;
+}
+
+.mysocial-action-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: transparent;
+    border: 0;
+    color: #c7b7d5;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.mysocial-action-button:hover {
+    background: #281537;
+    color: #fff;
+}
+
+.mysocial-action-button > span:first-child {
+    font-size: 17px;
+}
+
+.mysocial-action-count {
+    color: #c084fc;
+    font-size: 12px;
+}
+
+.mysocial-action-button.mysocial-liked {
+    color: #e879f9;
+}
+
+.mysocial-action-button.mysocial-liked > span:first-child {
+    color: #e879f9;
+}
+
+/* COMMENTS */
+
+.mysocial-comments-section {
+    padding-top: 17px;
+    animation: mysocial-comment-show 0.25s ease;
+}
+
+@keyframes mysocial-comment-show {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.mysocial-comments-section h4 {
+    color: #f5edff;
+    margin: 0 0 15px;
+    font-size: 16px;
+}
+
+.mysocial-no-comments {
+    color: #a995b8;
+    font-size: 13px;
+    padding: 10px 0;
+}
+
+.mysocial-comment {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 13px;
+}
+
+.mysocial-comment-avatar {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6421b5, #a044e8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.mysocial-comment-content {
+    flex: 1;
+    min-width: 0;
+    background: #1b1128;
+    border: 1px solid #352044;
+    border-radius: 10px;
+    padding: 10px 13px;
+}
+
+.mysocial-comment-content p {
+    color: #eee3f8;
+    margin: 0 0 6px;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.mysocial-comment-content span {
+    color: #9e8baa;
+    font-size: 10px;
+}
+
+/* COMMENT INPUT */
+
+.mysocial-comment-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.mysocial-comment-form input {
+    flex: 1;
+    min-width: 0;
+    background: #08060d;
+    border: 1px solid #49305f;
+    border-radius: 9px;
+    padding: 12px 14px;
+    color: #f5edff;
+    outline: none;
+    font-size: 13px;
+}
+
+.mysocial-comment-form input:focus {
+    border-color: #a044e8;
+    box-shadow: 0 0 10px rgba(160, 68, 232, 0.2);
+}
+
+.mysocial-comment-form input::placeholder {
+    color: #887795;
+}
+
+.mysocial-comment-form button {
+    background: linear-gradient(135deg, #6421b5, #a044e8);
+    color: white;
+    border: 1px solid #c084fc;
+    border-radius: 9px;
+    padding: 0 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.mysocial-comment-form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(160, 68, 232, 0.35);
+}
+
+.mysocial-comment-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* EMPTY POSTS */
+
+.mysocial-empty {
+    padding: 45px 20px;
+    text-align: center;
+    background: #120b1b;
+    border: 1px solid #49305f;
+    border-radius: 15px;
+}
+
+.mysocial-empty h3 {
+    color: #f5edff;
+}
+
+.mysocial-empty p {
+    color: #c7b7d5;
+    line-height: 1.6;
+}
+
+.mysocial-empty button {
+    margin-top: 12px;
+    padding: 12px 20px;
+    border: 1px solid #c084fc;
+    border-radius: 9px;
+    color: white;
+    background: linear-gradient(135deg, #6421b5, #a044e8);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.mysocial-empty button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px rgba(160, 68, 232, 0.4);
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+
+    .mysocial-page {
+        padding: 35px 22px;
+    }
+
+    .mysocial-user {
+        gap: 15px;
+    }
+
+    .mysocial-avatar {
+        width: 85px;
+        height: 85px;
+        margin-top: -42px;
+    }
+
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+
+    .mysocial-page {
+        padding: 14px;
+        min-height: 100vh;
+    }
+
+    .mysocial-header {
+        border-radius: 12px;
+        margin-bottom: 22px;
+    }
+
+    .mysocial-cover {
+        height: 115px;
+    }
+
+    .mysocial-user {
+        padding: 0 15px 18px;
+        gap: 12px;
+    }
+
+    .mysocial-avatar {
+        width: 75px;
+        height: 75px;
+        margin-top: -38px;
+        border-width: 4px;
+    }
+
+    .mysocial-avatar-default {
+        font-size: 30px;
+    }
+
+    .mysocial-user-info {
+        min-width: 0;
+        flex: 1;
+    }
+
+    .mysocial-user-info h2 {
+        font-size: 20px;
+    }
+
+    .mysocial-user-info p {
+        font-size: 13px;
+    }
+
+    .mysocial-profile-button {
+        width: 100%;
+        max-width: 100%;
+        padding: 8px 12px;
+        font-size: 12px;
+        border-radius: 9px;
+        flex-basis: 100%;
+    }
+
+    .mysocial-stats {
+        padding: 15px 8px;
+    }
+
+    .mysocial-stats h3 {
+        font-size: 19px;
+    }
+
+    .mysocial-stats p {
+        font-size: 12px;
+    }
+
+    .mysocial-post-section {
+        width: 100%;
+    }
+
+    .mysocial-post-heading {
+        gap: 10px;
+    }
+
+    .mysocial-post-heading h2 {
+        font-size: 20px;
+    }
+
+    .mysocial-create-button {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    .mysocial-post {
+        padding: 15px;
+        border-radius: 12px;
+    }
+
+    .mysocial-post-image {
+        max-height: 350px;
+    }
+
+    .mysocial-post-actions {
+        gap: 2px;
+    }
+
+    .mysocial-action-button {
+        gap: 4px;
+        padding: 9px 5px;
+        font-size: 11px;
+    }
+
+    .mysocial-action-button > span:first-child {
+        font-size: 15px;
+    }
+
+    .mysocial-action-count {
+        font-size: 10px;
+    }
+
+    .mysocial-comment-form {
+        gap: 6px;
+    }
+
+    .mysocial-comment-form input {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .mysocial-comment-form button {
+        padding: 0 12px;
+        font-size: 12px;
+    }
+
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+
+    .mysocial-page {
+        padding: 10px;
+    }
+
+    .mysocial-user {
+        padding-left: 11px;
+        padding-right: 11px;
+    }
+
+    .mysocial-profile-button {
+        padding: 7px 9px;
+        font-size: 11px;
+    }
+
+    .mysocial-stats h3 {
+        font-size: 17px;
+    }
+
+    .mysocial-post-heading h2 {
+        font-size: 18px;
+    }
+
+    .mysocial-post {
+        padding: 12px;
+    }
+
+    .mysocial-action-button {
+        font-size: 10px;
+        padding: 8px 3px;
+    }
+
+    .mysocial-comment-form button {
+        padding: 0 9px;
+    }
+
+}

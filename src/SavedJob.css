@@ -1,0 +1,511 @@
+/* =====================================
+   SAVED JOBS - HIREHUB
+   BLACK + SHINY DOUBLE PURPLE
+===================================== */
+
+.savedjob-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 50px;
+    box-sizing: border-box;
+
+    background:
+        radial-gradient(circle at 90% 5%, #35104e, transparent 32%),
+        radial-gradient(circle at 5% 90%, #24103d, transparent 30%),
+        #08060d;
+
+    color: #f5edff;
+    font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+
+.savedjob-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    background: linear-gradient(110deg, #0a0a0a, #6826bd, #e03be6);
+
+    padding: 25px 30px;
+    border-radius: 16px;
+    border: 1px solid #8950bd;
+    margin-bottom: 25px;
+
+    box-shadow:
+        0 8px 25px #00000045,
+        inset 0 1px 0 #ffffff20;
+}
+
+.savedjob-label {
+    color: #e5c7ff;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.savedjob-header h1 {
+    color: white;
+    font-size: 28px;
+    margin: 8px 0;
+}
+
+.savedjob-header p {
+    color: #e0c9f7;
+    margin: 0;
+    font-size: 14px;
+}
+
+.savedjob-header-icon {
+    width: 60px;
+    min-width: 60px;
+    height: 60px;
+
+    background: linear-gradient(135deg, #961861, #6421b5);
+    color: white;
+
+    border: 1px solid #d5aaff;
+    border-radius: 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 27px;
+
+    box-shadow: 0 0 20px #a855f755;
+}
+
+/* SUMMARY */
+
+.savedjob-summary {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    background: linear-gradient(145deg, #281537, #1a1026, #100b18);
+
+    border: 1px solid #684184;
+    border-radius: 13px;
+    padding: 18px 22px;
+
+    margin-bottom: 25px;
+
+    box-shadow: 0 6px 20px #00000045;
+}
+
+.savedjob-summary-icon {
+    width: 48px;
+    min-width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(135deg, #b52d83, #6421b5);
+    border-radius: 12px;
+
+    color: white;
+    font-size: 21px;
+}
+
+.savedjob-summary h3 {
+    color: white;
+    font-size: 23px;
+    margin: 0 0 5px;
+}
+
+.savedjob-summary p {
+    color: #b9a8cc;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* GRID */
+
+.savedjob-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+    align-items: stretch;
+}
+
+/* JOB CARD */
+
+.savedjob-card {
+    position: relative;
+    overflow: hidden;
+    min-width: 0;
+
+    background: linear-gradient(
+        145deg,
+        #281537,
+        #1a1026,
+        #100b18
+    );
+
+    border: 1px solid #684184;
+    border-radius: 16px;
+
+    box-shadow:
+        0 8px 22px #00000045,
+        inset 0 1px 0 #ffffff12;
+
+    transition: 0.3s;
+}
+
+.savedjob-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+
+    width: 100%;
+    height: 3px;
+
+    background: linear-gradient(
+        90deg,
+        #6523ad,
+        #c084fc,
+        #7133c7,
+        #e0aaff
+    );
+}
+
+.savedjob-card:hover {
+    transform: translateY(-5px);
+    border-color: #b56aff;
+
+    box-shadow:
+        0 12px 30px #00000065,
+        0 0 22px #8b35ed40;
+}
+
+/* COMPANY COVER */
+
+.savedjob-cover {
+    width: 100%;
+    height: 145px;
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at 80% 20%, #a855f755, transparent 45%),
+        linear-gradient(120deg, #251044, #563080, #21112f);
+}
+
+.savedjob-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.4s;
+}
+
+.savedjob-card:hover .savedjob-cover img {
+    transform: scale(1.04);
+}
+
+.savedjob-cover-placeholder {
+    width: 100%;
+    height: 100%;
+
+    background:
+        radial-gradient(circle at 80% 20%, #a855f755, transparent 45%),
+        linear-gradient(120deg, #251044, #563080, #21112f);
+}
+
+/* CARD TOP */
+
+.savedjob-card-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 18px 18px 0;
+}
+
+/* COMPANY LOGO */
+
+.savedjob-company-icon {
+    width: 55px;
+    min-width: 55px;
+    height: 55px;
+
+    background: linear-gradient(135deg, #b56aff, #7025c5, #421078);
+
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+    border: 1px solid #a879d6;
+
+    font-size: 22px;
+
+    overflow: hidden;
+
+    box-shadow: 0 0 17px #8b35ed55;
+}
+
+.savedjob-company-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* JOB TITLE */
+
+.savedjob-title {
+    flex: 1;
+    min-width: 0;
+}
+
+.savedjob-title h2 {
+    color: white;
+    font-size: 16px;
+    margin: 0 0 7px;
+    overflow-wrap: anywhere;
+}
+
+.savedjob-title p {
+    color: #c1b0d3;
+    font-size: 13px;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* SAVED HEART */
+
+.savedjob-card-heart {
+    width: 37px;
+    min-width: 37px;
+    height: 37px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    border: 1px solid #8e3767;
+
+    background: linear-gradient(135deg, #54213f, #301427);
+    color: #ff70aa;
+
+    font-size: 17px;
+
+    box-shadow: 0 0 12px #ff4f9130;
+}
+
+/* CATEGORY */
+
+.savedjob-category {
+    display: inline-block;
+
+    padding: 7px 12px;
+    border-radius: 20px;
+
+    background: linear-gradient(135deg, #51266e, #321747);
+    border: 1px solid #8950bd;
+
+    color: #e5c7ff;
+    font-size: 12px;
+    font-weight: bold;
+
+    margin: 18px 18px 0;
+}
+
+/* DETAILS */
+
+.savedjob-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+
+    margin: 18px;
+}
+
+.savedjob-details div {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    color: #dfc8f7;
+
+    background: linear-gradient(135deg, #352044, #241332);
+    border: 1px solid #50316b;
+
+    padding: 9px 10px;
+    border-radius: 8px;
+
+    font-size: 11px;
+}
+
+.savedjob-details svg {
+    color: #c084fc;
+    flex-shrink: 0;
+}
+
+/* DESCRIPTION */
+
+.savedjob-description {
+    color: #b7a9c6;
+    font-size: 13px;
+    line-height: 1.7;
+
+    margin: 0 18px 20px;
+    min-height: 55px;
+
+    overflow-wrap: anywhere;
+}
+
+/* FOOTER */
+
+.savedjob-card-footer {
+    border-top: 1px solid #50316b;
+
+    margin: 0 18px;
+    padding: 15px 0 18px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+
+    color: #c1b0d3;
+    font-size: 12px;
+}
+
+.savedjob-card-footer span:first-child {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    color: #ff70aa;
+    font-weight: bold;
+}
+
+.savedjob-card-footer span:last-child {
+    color: #d9aaff;
+}
+
+/* EMPTY STATE */
+
+.savedjob-empty {
+    background: linear-gradient(145deg, #281537, #1a1026, #100b18);
+
+    border: 1px solid #684184;
+    border-radius: 16px;
+
+    padding: 65px 20px;
+    text-align: center;
+
+    box-shadow:
+        0 8px 22px #00000045,
+        inset 0 1px 0 #ffffff12;
+}
+
+.savedjob-empty-icon {
+    width: 75px;
+    height: 75px;
+
+    border-radius: 50%;
+
+    background: linear-gradient(135deg, #b56aff, #6421b5);
+    border: 1px solid #d5aaff;
+
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 30px;
+    margin: 0 auto 20px;
+
+    box-shadow: 0 0 22px #8b35ed55;
+}
+
+.savedjob-empty h2 {
+    color: white;
+    font-size: 21px;
+    margin: 0 0 10px;
+}
+
+.savedjob-empty p {
+    color: #b7a9c6;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1200px) {
+    .savedjob-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .savedjob-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .savedjob-page {
+        padding: 16px;
+    }
+
+    .savedjob-header {
+        padding: 20px;
+    }
+
+    .savedjob-header h1 {
+        font-size: 24px;
+    }
+
+    .savedjob-cover {
+        height: 125px;
+    }
+}
+
+@media (max-width: 450px) {
+    .savedjob-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .savedjob-header-icon {
+        width: 48px;
+        min-width: 48px;
+        height: 48px;
+        font-size: 22px;
+    }
+
+    .savedjob-card-top {
+        padding: 15px 14px 0;
+    }
+
+    .savedjob-details {
+        gap: 8px;
+        margin: 14px;
+    }
+
+    .savedjob-category {
+        margin-left: 14px;
+    }
+
+    .savedjob-description {
+        margin-left: 14px;
+        margin-right: 14px;
+    }
+
+    .savedjob-card-footer {
+        margin-left: 14px;
+        margin-right: 14px;
+    }
+}

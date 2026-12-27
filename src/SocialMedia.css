@@ -1,0 +1,1067 @@
+/* =========================================
+   SOCIAL MEDIA - FULL WIDTH FEED
+========================================= */
+
+/* MAIN PAGE */
+
+.social-feed-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 25px 35px;
+    box-sizing: border-box;
+    background: #08060d;
+    color: #f5edff;
+}
+
+/* TOP NAVIGATION */
+
+.social-top-navigation {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    margin-bottom: 25px;
+
+    background: linear-gradient(135deg, #120b1b, #1c1029);
+    border: 1px solid #49305f;
+    border-radius: 13px;
+
+    box-shadow:
+        0 8px 25px #0006,
+        inset 0 1px 0 #ffffff12;
+}
+
+.social-top-navigation button {
+    border: 0;
+    background: transparent;
+    color: #c7b7d5;
+    padding: 11px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.social-top-navigation button:hover,
+.social-top-navigation .social-nav-active {
+    background: linear-gradient(135deg, #6421b5, #a044e8);
+    color: white;
+    box-shadow:
+        0 0 15px #a044e855,
+        inset 0 1px 0 #ffffff44;
+}
+
+/* =========================================
+   FULL WIDTH FEED LAYOUT
+========================================= */
+
+.social-feed-layout {
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+}
+
+.feed-main {
+    display: block;
+    width: 100%;
+    min-width: 0;
+}
+
+/* PAGE HEADING */
+
+.feed-page-heading {
+    width: 100%;
+    margin-bottom: 25px;
+}
+
+.feed-page-heading h2 {
+    font-size: 28px;
+    margin: 0 0 8px;
+
+    background: linear-gradient(
+        90deg,
+        #f5edff,
+        #c084fc,
+        #d05bdb
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.feed-page-heading p {
+    color: #a998b9;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   CREATE POST CARD
+========================================= */
+
+.feed-create-card {
+    position: relative;
+    width: 100%;
+    background: linear-gradient(145deg, #21142e, #100a18);
+    border: 1px solid #654181;
+    border-radius: 17px;
+    padding: 23px;
+    margin-bottom: 32px;
+
+    box-shadow:
+        0 12px 30px #0006,
+        inset 0 1px 1px #ffffff15;
+
+    transition: 0.3s;
+}
+
+.feed-create-card:hover {
+    border-color: #a044e8;
+
+    box-shadow:
+        0 15px 35px #0008,
+        0 0 18px #6421b522,
+        inset 0 1px 1px #ffffff18;
+}
+
+.feed-create-top {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.feed-my-avatar {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6421b5, #d05bdb);
+    color: white;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+
+    border: 2px solid #a66bd1;
+
+    box-shadow:
+        0 5px 15px #0006,
+        0 0 12px #a044e833;
+}
+
+.feed-create-input {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+    padding: 15px 20px;
+
+    border-radius: 30px;
+    border: 1px solid #604078;
+
+    background: linear-gradient(120deg, #0e0915, #1b1026);
+    color: #a998b9;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.feed-create-input:hover {
+    border-color: #a044e8;
+    background: #170e21;
+    box-shadow: 0 0 15px #a044e822;
+}
+
+.feed-create-options {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+
+    border-top: 1px solid #49305f;
+    margin-top: 20px;
+    padding-top: 17px;
+}
+
+.feed-create-options button {
+    flex: 1;
+    min-width: 120px;
+    padding: 12px;
+
+    border: 1px solid #382448;
+    border-radius: 10px;
+
+    background: linear-gradient(135deg, #21142e, #170e21);
+    color: #c7b7d5;
+
+    font-weight: 650;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.feed-create-options button span {
+    margin-right: 5px;
+}
+
+.feed-create-options button:hover,
+.feed-create-options button.feed-option-active {
+    background: linear-gradient(135deg, #38204e, #281537);
+    border-color: #a044e8;
+    color: #e2c5ff;
+
+    box-shadow:
+        0 5px 15px #0005,
+        0 0 12px #a044e822;
+}
+
+/* =========================================
+   POST FORM
+========================================= */
+
+.feed-post-form {
+    margin-top: 20px;
+    padding: 20px;
+
+    background: linear-gradient(145deg, #130c1c, #0b0711);
+    border: 1px solid #654181;
+    border-radius: 13px;
+
+    box-shadow:
+        0 10px 25px #0005,
+        inset 0 1px 0 #ffffff0c;
+}
+
+.feed-post-form h3 {
+    margin: 0 0 17px;
+    color: #d9b5ff;
+    font-size: 19px;
+}
+
+.feed-post-form input,
+.feed-post-form textarea,
+.feed-post-form select {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 14px 15px;
+    margin-bottom: 13px;
+
+    background: #171020;
+    color: #f5edff;
+
+    border: 1px solid #49305f;
+    border-radius: 9px;
+    outline: none;
+
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.feed-post-form textarea {
+    min-height: 120px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.feed-post-form input:focus,
+.feed-post-form textarea:focus,
+.feed-post-form select:focus {
+    border-color: #a044e8;
+    box-shadow: 0 0 0 2px #a044e822;
+}
+
+.feed-post-form input[type="file"] {
+    padding: 10px;
+}
+
+.feed-post-form input[type="file"]::file-selector-button {
+    background: linear-gradient(135deg, #6421b5, #a044e8);
+    color: white;
+    border: 0;
+    padding: 9px 13px;
+    border-radius: 7px;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+.feed-selected-photo {
+    color: #c084fc;
+    font-size: 13px;
+}
+
+/* PUBLISH BUTTONS */
+
+.feed-publish-area {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 17px;
+}
+
+.feed-cancel-button,
+.feed-publish-button {
+    padding: 12px 22px;
+    border-radius: 9px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.feed-cancel-button {
+    background: linear-gradient(135deg, #281537, #170e21);
+    color: #d9b5ff;
+    border: 1px solid #604078;
+}
+
+.feed-publish-button {
+    background: linear-gradient(135deg, #6421b5, #a044e8);
+    color: white;
+    border: 1px solid #bd7af0;
+
+    box-shadow:
+        0 5px 15px #6421b555,
+        inset 0 1px 0 #ffffff35;
+}
+
+.feed-cancel-button:hover,
+.feed-publish-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px #a044e855;
+}
+
+.feed-publish-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.feed-message {
+    color: #c084fc;
+    font-size: 13px;
+    margin: 13px 0 0;
+}
+
+/* =========================================
+   LATEST POSTS
+========================================= */
+
+.feed-latest-heading {
+    font-size: 22px;
+    margin: 0 0 20px;
+    color: #f5edff;
+}
+
+/* =========================================
+   POST CARD
+========================================= */
+
+.feed-post-card {
+    position: relative;
+    width: 100%;
+    background: linear-gradient(145deg, #21142e, #100a18);
+
+    border: 1px solid #604078;
+    border-radius: 17px;
+
+    padding: 23px;
+    margin-bottom: 25px;
+
+    box-shadow:
+        0 12px 30px #0006,
+        inset 0 1px 1px #ffffff12;
+
+    transition: 0.3s;
+}
+
+.feed-post-card:hover {
+    border-color: #a044e8;
+
+    box-shadow:
+        0 17px 38px #0008,
+        0 0 17px #6421b522,
+        inset 0 1px 1px #ffffff18;
+}
+
+/* POST HEADER */
+
+.feed-post-header {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 20px;
+}
+
+.feed-avatar {
+    width: 50px;
+    height: 50px;
+    min-width: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6421b5, #d05bdb);
+    color: white;
+
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+
+    border: 2px solid #704393;
+
+    box-shadow: 0 5px 15px #0005;
+}
+
+.feed-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.feed-author-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.feed-author-info h4 {
+    margin: 0 0 4px;
+    font-size: 15px;
+    color: #f5edff;
+    cursor: pointer;
+    width: fit-content;
+}
+
+.feed-author-info h4:hover {
+    color: #c084fc;
+}
+
+.feed-author-info p {
+    margin: 0 0 4px;
+    color: #b7a5c8;
+    font-size: 12px;
+}
+
+.feed-author-info small {
+    color: #8e7b9f;
+    font-size: 11px;
+}
+
+/* FOLLOW BUTTON */
+
+.feed-follow-button {
+    padding: 9px 17px;
+
+    background: linear-gradient(135deg, #6421b5, #a044e8);
+    border: 1px solid #a044e8;
+
+    color: white;
+    border-radius: 9px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.25s;
+    white-space: nowrap;
+
+    box-shadow:
+        0 4px 12px #6421b533,
+        inset 0 1px 0 #ffffff30;
+}
+
+.feed-follow-button:hover {
+    box-shadow: 0 0 17px #a044e877;
+    transform: translateY(-2px);
+}
+
+.feed-following-button {
+    background: linear-gradient(135deg, #30203f, #1b1128);
+    color: #d9b5ff;
+    border: 1px solid #8651b5;
+}
+
+.feed-following-button:hover {
+    background: linear-gradient(135deg, #49265f, #281537);
+    color: white;
+}
+
+.feed-more-button {
+    border: 0;
+    background: transparent;
+    color: #c7b7d5;
+    font-size: 23px;
+    cursor: pointer;
+    padding: 3px 7px;
+}
+
+.feed-more-button:hover {
+    color: #c084fc;
+}
+
+/* =========================================
+   POST CONTENT
+========================================= */
+
+.feed-post-content {
+    padding: 3px 0 15px;
+    color: #e5d9f0;
+}
+
+.feed-post-content > p {
+    white-space: pre-wrap;
+    line-height: 1.8;
+    font-size: 14px;
+    margin: 0 0 13px;
+}
+
+.feed-post-content h3 {
+    color: #f5edff;
+    margin: 10px 0;
+    font-size: 20px;
+}
+
+.feed-post-image {
+    display: block;
+    width: 100%;
+    max-height: 600px;
+    object-fit: contain;
+
+    border-radius: 13px;
+    margin-top: 13px;
+    background: #08060d;
+    border: 1px solid #352044;
+}
+
+.feed-job-update {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+
+    padding: 19px;
+    border-radius: 13px;
+
+    background: linear-gradient(135deg, #281537, #170e21);
+    border: 1px solid #604078;
+    margin-bottom: 15px;
+}
+
+.feed-job-update > span {
+    font-size: 30px;
+}
+
+.feed-job-update h3 {
+    color: #d9b5ff;
+    margin: 0 0 8px;
+}
+
+.feed-job-update p {
+    margin: 5px 0;
+    color: #e5d9f0;
+}
+
+.feed-job-update small {
+    color: #a998b9;
+}
+
+.feed-type-label {
+    display: inline-block;
+    padding: 6px 12px;
+
+    background: linear-gradient(135deg, #38204e, #21142e);
+    color: #c084fc;
+
+    border: 1px solid #604078;
+    border-radius: 7px;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.feed-poll-option {
+    padding: 14px 16px;
+    border: 1px solid #704393;
+
+    background: linear-gradient(135deg, #21142e, #170e21);
+    border-radius: 10px;
+
+    margin: 10px 0;
+    color: #e5d9f0;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.feed-poll-option:hover {
+    border-color: #c084fc;
+    background: #281537;
+}
+
+.feed-poll-duration {
+    display: block;
+    color: #a998b9;
+    margin-top: 12px;
+}
+
+/* =========================================
+   POST STATS
+========================================= */
+
+.feed-post-stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    padding: 14px 0;
+    border-top: 1px solid #49305f;
+
+    color: #a998b9;
+    font-size: 12px;
+}
+
+.feed-comment-count {
+    background: transparent;
+    border: 0;
+    color: #a998b9;
+    cursor: pointer;
+    font-size: 12px;
+    transition: 0.2s;
+}
+
+.feed-comment-count:hover {
+    color: #c084fc;
+}
+
+/* =========================================
+   POST ACTIONS
+========================================= */
+
+.feed-post-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-top: 1px solid #49305f;
+    padding-top: 13px;
+}
+
+.feed-post-actions button {
+    flex: 1;
+    padding: 12px 8px;
+
+    background: transparent;
+    border: 0;
+    border-radius: 9px;
+
+    color: #c7b7d5;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.feed-post-actions button:hover {
+    background: #281537;
+    color: #d9b5ff;
+}
+
+.feed-post-actions .feed-liked {
+    color: #e88aff;
+    background: #6421b522;
+}
+
+.feed-post-actions .feed-liked:hover {
+    color: #ff9be9;
+}
+
+/* =========================================
+   COMMENTS SECTION
+========================================= */
+
+.feed-comments-section {
+    margin-top: 17px;
+    padding: 17px;
+
+    background: linear-gradient(145deg, #100a18, #0b0711);
+    border: 1px solid #49305f;
+    border-radius: 13px;
+
+    animation: feedCommentOpen 0.25s ease;
+}
+
+@keyframes feedCommentOpen {
+    from {
+        opacity: 0;
+        transform: translateY(-7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.feed-no-comments {
+    color: #9884aa;
+    font-size: 13px;
+    text-align: center;
+    padding: 13px;
+}
+
+/* COMMENT ITEM */
+
+.feed-comment-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    margin-bottom: 14px;
+}
+
+.feed-comment-avatar {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+    background: linear-gradient(135deg, #6421b5, #d05bdb);
+
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.feed-comment-body {
+    flex: 1;
+    background: #171020;
+    border: 1px solid #49305f;
+    border-radius: 11px;
+    padding: 11px 14px;
+    min-width: 0;
+}
+
+.feed-comment-body strong {
+    display: block;
+    color: #d9b5ff;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.feed-comment-body p {
+    color: #e5d9f0;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* ADD COMMENT */
+
+.feed-add-comment {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.feed-add-comment input {
+    flex: 1;
+    min-width: 0;
+
+    padding: 13px 16px;
+    border-radius: 25px;
+
+    background: #171020;
+    color: #f5edff;
+
+    border: 1px solid #49305f;
+    outline: none;
+    font-size: 13px;
+}
+
+.feed-add-comment input:focus {
+    border-color: #a044e8;
+    box-shadow: 0 0 0 2px #a044e822;
+}
+
+.feed-comment-submit {
+    padding: 12px 19px;
+
+    background: linear-gradient(135deg, #6421b5, #a044e8);
+    border: 1px solid #a044e8;
+    border-radius: 22px;
+
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.feed-comment-submit:hover {
+    box-shadow: 0 0 15px #a044e855;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   EMPTY FEED
+========================================= */
+
+.feed-empty {
+    width: 100%;
+    padding: 55px 20px;
+    text-align: center;
+
+    border: 1px dashed #704393;
+    background: linear-gradient(145deg, #171020, #100a18);
+    border-radius: 16px;
+}
+
+.feed-empty h3 {
+    color: #d9b5ff;
+}
+
+.feed-empty p {
+    color: #a998b9;
+    font-size: 14px;
+}
+
+/* =========================================
+   SIDEBAR
+   Kept for compatibility if used elsewhere.
+   It no longer reserves space in the feed.
+========================================= */
+
+.feed-sidebar {
+    display: none;
+}
+
+.feed-sidebar-card {
+    background: linear-gradient(145deg, #171020, #100a18);
+    border: 1px solid #49305f;
+    border-radius: 15px;
+    padding: 19px;
+    box-shadow: 0 10px 25px #0005;
+}
+
+.feed-sidebar-card h3 {
+    color: #e5d9f0;
+    font-size: 16px;
+    margin: 0 0 17px;
+}
+
+/* FOOTER */
+
+.feed-footer {
+    color: #786887;
+    font-size: 11px;
+    line-height: 1.8;
+    text-align: center;
+    padding: 15px 10px;
+}
+
+/* PLACEHOLDER */
+
+.social-placeholder {
+    width: 100%;
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 50px;
+    text-align: center;
+
+    background: #120b1b;
+    border: 1px solid #49305f;
+    border-radius: 16px;
+}
+
+.social-placeholder h2 {
+    color: #d9b5ff;
+}
+
+.social-placeholder p {
+    color: #a998b9;
+}
+
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
+
+@media(max-width:800px) {
+
+    .social-feed-page {
+        padding: 20px;
+    }
+
+    .social-feed-layout {
+        width: 100%;
+    }
+
+    .feed-main {
+        width: 100%;
+    }
+
+}
+
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
+
+@media(max-width:600px) {
+
+    .social-feed-page {
+        padding: 12px;
+    }
+
+    .social-top-navigation {
+        gap: 3px;
+        padding: 8px;
+        overflow-x: auto;
+    }
+
+    .social-top-navigation button {
+        padding: 10px 12px;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    .feed-page-heading h2 {
+        font-size: 23px;
+    }
+
+    .feed-page-heading p {
+        font-size: 12px;
+    }
+
+    .feed-create-card {
+        padding: 15px;
+        margin-bottom: 23px;
+    }
+
+    .feed-create-options {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .feed-create-options button {
+        min-width: 0;
+        padding: 11px 7px;
+        font-size: 12px;
+    }
+
+    .feed-post-card {
+        padding: 15px;
+        margin-bottom: 18px;
+    }
+
+    .feed-post-header {
+        gap: 8px;
+    }
+
+    .feed-avatar {
+        width: 42px;
+        height: 42px;
+        min-width: 42px;
+    }
+
+    .feed-author-info h4 {
+        font-size: 13px;
+    }
+
+    .feed-follow-button {
+        padding: 7px 9px;
+        font-size: 10px;
+    }
+
+    .feed-post-content > p {
+        font-size: 13px;
+    }
+
+    .feed-post-image {
+        max-height: 430px;
+    }
+
+    .feed-post-actions {
+        gap: 3px;
+    }
+
+    .feed-post-actions button {
+        font-size: 11px;
+        padding: 10px 4px;
+    }
+
+    .feed-publish-area {
+        gap: 8px;
+    }
+
+    .feed-cancel-button,
+    .feed-publish-button {
+        flex: 1;
+        padding: 11px;
+    }
+
+}
+
+/* =========================================
+   RESPONSIVE - SMALL PHONES
+========================================= */
+
+@media(max-width:380px) {
+
+    .social-feed-page {
+        padding: 10px;
+    }
+
+    .feed-post-header {
+        flex-wrap: wrap;
+    }
+
+    .feed-more-button {
+        margin-left: auto;
+    }
+
+    .feed-add-comment {
+        flex-wrap: wrap;
+    }
+
+    .feed-add-comment input {
+        flex-basis: 100%;
+    }
+
+    .feed-comment-submit {
+        margin-left: auto;
+    }
+
+    .feed-post-stats {
+        flex-wrap: wrap;
+    }
+
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media(prefers-reduced-motion: reduce) {
+
+    .social-feed-page *,
+    .social-feed-page *::before,
+    .social-feed-page *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}

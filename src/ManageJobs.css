@@ -1,0 +1,743 @@
+/* =====================================
+   HIREHUB - PREMIUM 3D MANAGE JOBS
+===================================== */
+
+.managejob-page {
+    width: 100%;
+    min-height: calc(100vh - 66px);
+    padding: 38px;
+    margin-top: 66px;
+    box-sizing: border-box;
+    color: #f5edff;
+    font-family: "Segoe UI", Arial, sans-serif;
+
+    background:
+        radial-gradient(ellipse at 75% 5%, rgba(128,55,210,0.19), transparent 35%),
+        radial-gradient(ellipse at 5% 85%, rgba(86,35,155,0.16), transparent 35%),
+        #08060d;
+}
+
+/* HEADER */
+
+.managejob-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.managejob-eyebrow {
+    display: block;
+    color: #d3a0ff;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 9px;
+}
+
+.managejob-header h1 {
+    margin: 0 0 8px;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    color: #fff;
+    text-shadow: 0 2px 15px #a044e855;
+}
+
+.managejob-header p {
+    margin: 0;
+    color: #b7a5c9;
+    font-size: 12px;
+}
+
+.managejob-post-btn {
+    padding: 13px 21px;
+    border: 1px solid #d5a5ff;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #c084fc, #8134ce 45%, #572092);
+    color: white;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow:
+        0 7px 0 #351052,
+        0 12px 25px #8b35ed55,
+        inset 0 2px 3px #ffffff70,
+        inset 0 -3px 5px #260b43;
+    transition: 0.25s;
+}
+
+.managejob-post-btn:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 10px 0 #351052,
+        0 17px 30px #a044e877,
+        inset 0 2px 4px #ffffff90;
+}
+
+.managejob-post-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 3px 0 #351052;
+}
+
+/* SUMMARY */
+
+.managejob-summary {
+    margin-bottom: 30px;
+}
+
+.managejob-summary-card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 270px;
+    min-height: 100px;
+    padding: 18px 22px;
+    box-sizing: border-box;
+    border-radius: 17px;
+    border: 1px solid #9255bd;
+    background: linear-gradient(145deg, #543076, #281539 48%, #140b20);
+    box-shadow:
+        0 9px 0 #100819,
+        0 15px 28px #00000070,
+        inset 0 2px 3px #ffffff30,
+        inset 0 -8px 15px #08040f80;
+}
+
+.managejob-summary-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #c084fc, #6421b5);
+    border: 1px solid #e0baff;
+    font-size: 22px;
+    box-shadow:
+        0 5px 0 #351052,
+        0 8px 15px #00000070,
+        inset 0 2px 4px #ffffff80;
+}
+
+.managejob-summary-card h2 {
+    margin: 0 0 5px;
+    font-size: 28px;
+    color: white;
+    text-shadow: 0 0 15px #d5a5ff;
+}
+
+.managejob-summary-card p {
+    margin: 0;
+    color: #d1b9e5;
+    font-size: 11px;
+}
+
+/* SECTION HEADING */
+
+.managejob-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.managejob-heading h2 {
+    margin: 0;
+    font-size: 20px;
+    color: white;
+}
+
+.managejob-heading p {
+    margin: 6px 0 0;
+    color: #ad9cbd;
+    font-size: 11px;
+}
+
+.managejob-heading > span {
+    padding: 9px 15px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #482363, #21112f);
+    border: 1px solid #8653aa;
+    color: #e6c9ff;
+    font-size: 11px;
+    font-weight: 800;
+    box-shadow:
+        0 4px 0 #100819,
+        inset 0 1px 2px #ffffff25;
+}
+
+/* =====================================
+   3D JOB CARD GRID - FIVE COLUMNS
+===================================== */
+
+.managejob-list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(260px, 1fr));
+    gap: 25px;
+    align-items: stretch;
+    perspective: 1200px;
+    overflow-x: auto;
+    padding: 5px 5px 18px;
+    box-sizing: border-box;
+}
+
+.managejob-list::-webkit-scrollbar {
+    height: 7px;
+}
+
+.managejob-list::-webkit-scrollbar-track {
+    background: #160c20;
+    border-radius: 20px;
+}
+
+.managejob-list::-webkit-scrollbar-thumb {
+    background: linear-gradient(90deg, #6421b5, #c084fc);
+    border-radius: 20px;
+}
+
+/* MAIN 3D CARD */
+
+.managejob-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 405px;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 21px;
+    border-radius: 19px;
+    border: 1px solid #9560c1;
+
+    background: linear-gradient(
+        145deg,
+        rgba(3, 3, 3, 0.95) 0%,
+        rgba(216, 69, 184, 0.98) 24%,
+        rgba(32,18,47,0.99) 62%,
+        #0c0c0c 100%
+    );
+
+    box-shadow:
+        0 9px 0 #100819,
+        0 16px 30px #00000070,
+        0 0 22px #8735c522,
+        inset 0 2px 3px #ffffff45,
+        inset 0 -8px 15px #08040f90;
+
+    transform-style: preserve-3d;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* GLOSSY TOP LIGHT */
+
+.managejob-card::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -80%;
+    left: -55%;
+    width: 95%;
+    height: 190%;
+    transform: rotate(30deg);
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,0.025),
+        rgba(255,255,255,0.13),
+        rgba(255,255,255,0.025),
+        transparent
+    );
+
+    pointer-events: none;
+}
+
+/* PURPLE AMBIENT GLOW */
+
+.managejob-card::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 190px;
+    height: 190px;
+    top: -105px;
+    right: -85px;
+    border-radius: 50%;
+    background: #b65bff;
+    opacity: 0.15;
+    
+    pointer-events: none;
+}
+
+.managejob-card:hover {
+    
+    border-color: #e0b4ff;
+
+    box-shadow:
+        0 12px 0 #100819,
+        0 22px 40px #00000080,
+        0 0 30px #a044e855,
+        inset 0 2px 4px #ffffff65,
+        inset 0 -8px 15px #08040f90;
+}
+
+/* CARD TOP */
+
+.managejob-card-top {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+    margin-bottom: 19px;
+}
+
+.managejob-logo {
+    width: 53px;
+    min-width: 53px;
+    height: 53px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    border: 1px solid #d3a0ff;
+    background: linear-gradient(145deg, #c084fc, #8640c9 55%, #57228b);
+    color: white;
+    font-size: 24px;
+    font-weight: 800;
+
+    box-shadow:
+        0 6px 0 #351052,
+        0 10px 18px #00000070,
+        inset 0 2px 4px #ffffff90,
+        inset 0 -4px 7px #351052;
+}
+
+.managejob-title {
+    flex: 1;
+    min-width: 0;
+}
+
+.managejob-title h3 {
+    margin: 0 0 6px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.managejob-title p {
+    margin: 0;
+    color: #d0b6e4;
+    font-size: 11px;
+}
+
+.managejob-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    padding: 7px 10px;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #277b61, #124b39);
+    border: 1px solid #6be4ad;
+    color: #b7ffda;
+    font-size: 9px;
+    font-weight: 800;
+
+    box-shadow:
+        0 4px 0 #0a3024,
+        0 6px 12px #00000050,
+        inset 0 1px 3px #ffffff50;
+}
+
+.managejob-status span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #7dffc0;
+    box-shadow: 0 0 9px #7dffc0;
+}
+
+/* DETAIL PILLS */
+
+.managejob-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    max-height: 65px;
+    min-height: 65px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.managejob-details span {
+    padding: 8px 10px;
+    border-radius: 9px;
+    background: linear-gradient(145deg, #56336f, #30203e);
+    border: 1px solid #80539e;
+    color: #ead9f8;
+    font-size: 10px;
+    white-space: nowrap;
+
+    box-shadow:
+        0 3px 0 #160c20,
+        inset 0 1px 2px #ffffff30;
+}
+
+/* DESCRIPTION */
+
+.managejob-description {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    margin-bottom: 12px;
+    margin-top: 12px;
+}
+
+.managejob-description h4 {
+    margin: 0 0 9px;
+    color: #f4e7ff;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.managejob-description p {
+    margin: 0;
+    color: #c9b6d8;
+    font-size: 11px;
+    line-height: 1.7;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+/* SALARY */
+
+.managejob-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #80539e66;
+    padding-top: 13px;
+    margin-top: auto;
+}
+
+.managejob-salary {
+    color: #f1d5ff;
+    font-size: 18px;
+    font-weight: 900;
+    text-shadow: 0 0 12px #bd78ff80;
+}
+
+/* 3D ACTION BUTTONS */
+
+.managejob-card-actions {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 0.8fr;
+    gap: 8px;
+    margin-top: 13px;
+}
+
+.managejob-card-actions button {
+    min-width: 0;
+    min-height: 37px;
+    padding: 8px 5px;
+    border-radius: 9px;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.managejob-requests-btn {
+    background: linear-gradient(145deg, #c084fc, #8b3bd2 55%, #6421a0);
+    border: 1px solid #e3c2ff;
+    color: white;
+    box-shadow:
+        0 4px 0 #39145b,
+        0 7px 12px #00000060,
+        inset 0 1px 3px #ffffff90;
+}
+
+.managejob-edit-btn {
+    background: linear-gradient(145deg, #63427e, #39234d);
+    border: 1px solid #b68bd4;
+    color: #f2dcff;
+    box-shadow:
+        0 4px 0 #1c1028,
+        inset 0 1px 2px #ffffff40;
+}
+
+.managejob-delete-btn {
+    background: linear-gradient(145deg, #873c59, #4a1d36);
+    border: 1px solid #c76b8e;
+    color: #ffd2e0;
+    box-shadow:
+        0 4px 0 #29101c,
+        inset 0 1px 2px #ffffff35;
+}
+
+.managejob-card-actions button:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.2);
+}
+
+.managejob-card-actions button:active {
+    transform: translateY(2px);
+}
+
+/* EDIT PANEL */
+
+.managejob-edit-panel {
+    margin-bottom: 27px;
+    padding: 25px;
+    border-radius: 18px;
+    border: 1px solid #9560c1;
+    background: linear-gradient(145deg, #39214d, #1a1026, #100b18);
+
+    box-shadow:
+        0 10px 0 #100819,
+        0 16px 30px #00000060,
+        inset 0 2px 3px #ffffff30;
+}
+
+.managejob-edit-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.managejob-edit-heading h2 {
+    margin: 0;
+    color: white;
+    font-size: 21px;
+}
+
+.managejob-close {
+    width: 37px;
+    height: 37px;
+    border-radius: 10px;
+    border: 1px solid #a477c2;
+    background: linear-gradient(145deg, #583573, #281539);
+    color: white;
+    font-size: 23px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #160c20;
+}
+
+.managejob-edit-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.managejob-edit-grid > div,
+.managejob-edit-description {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.managejob-edit-grid label,
+.managejob-edit-description label {
+    color: #e2c9f5;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.managejob-edit-grid input,
+.managejob-edit-description textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border-radius: 9px;
+    border: 1px solid #65427e;
+    outline: none;
+    background: #100a18;
+    color: #f5edff;
+    font-size: 12px;
+    font-family: inherit;
+    box-shadow: inset 0 3px 8px #00000050;
+}
+
+.managejob-edit-grid input:focus,
+.managejob-edit-description textarea:focus {
+    border-color: #c084fc;
+    box-shadow: 0 0 0 3px #a044e822, inset 0 3px 8px #00000050;
+}
+
+.managejob-edit-description {
+    margin-top: 18px;
+}
+
+.managejob-edit-description textarea {
+    min-height: 105px;
+    resize: vertical;
+}
+
+.managejob-edit-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.managejob-edit-actions button {
+    padding: 12px 20px;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.managejob-cancel-btn {
+    background: linear-gradient(145deg, #493253, #25172f);
+    border: 1px solid #80608e;
+    color: #e5d2f2;
+}
+
+.managejob-save-btn {
+    background: linear-gradient(145deg, #c084fc, #8738d5, #6421a5);
+    border: 1px solid #e0baff;
+    color: white;
+    box-shadow:
+        0 4px 0 #351052,
+        0 7px 14px #00000050,
+        inset 0 1px 3px #ffffff80;
+}
+
+.managejob-edit-actions button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.15);
+}
+
+/* EMPTY STATE */
+
+.managejob-empty {
+    grid-column: 1 / -1;
+    padding: 55px 20px;
+    text-align: center;
+    border-radius: 18px;
+    border: 1px solid #9560c1;
+    background: linear-gradient(145deg, #39214d, #1a1026, #100b18);
+
+    box-shadow:
+        0 9px 0 #100819,
+        0 15px 30px #00000060,
+        inset 0 2px 3px #ffffff30;
+}
+
+.managejob-empty-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 17px;
+    border: 1px solid #d3a0ff;
+    background: linear-gradient(145deg, #c084fc, #6421b5);
+    font-size: 28px;
+
+    box-shadow:
+        0 6px 0 #351052,
+        0 10px 20px #00000060,
+        inset 0 2px 4px #ffffff80;
+}
+
+.managejob-empty h3 {
+    color: white;
+}
+
+.managejob-empty p {
+    color: #bdaacb;
+    font-size: 12px;
+}
+
+.managejob-empty button {
+    padding: 12px 20px;
+    border-radius: 9px;
+    border: 1px solid #d3a0ff;
+    background: linear-gradient(145deg, #c084fc, #6421b5);
+    color: white;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #351052;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 950px) {
+    .managejob-page {
+        padding: 28px 22px;
+    }
+
+    /* Keep five columns and prevent squeezing */
+    .managejob-list {
+        grid-template-columns: repeat(5, minmax(260px, 1fr));
+        overflow-x: auto;
+    }
+}
+
+@media(max-width: 650px) {
+    .managejob-page {
+        padding: 22px 14px;
+    }
+
+    .managejob-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .managejob-header h1 {
+        font-size: 25px;
+    }
+
+    .managejob-summary-card {
+        width: 100%;
+    }
+
+    /* Keep cards at 260px; scroll horizontally */
+    .managejob-list {
+        grid-template-columns: repeat(5, minmax(260px, 1fr));
+        overflow-x: auto;
+    }
+
+    .managejob-card {
+        height: 405px;
+    }
+
+    .managejob-edit-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .managejob-edit-panel {
+        padding: 18px;
+    }
+}
+
+@media(max-width: 380px) {
+    .managejob-card {
+        padding: 15px;
+    }
+
+    .managejob-card-actions {
+        gap: 6px;
+    }
+
+    .managejob-card-actions button {
+        font-size: 9px;
+    }
+}

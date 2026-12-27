@@ -1,0 +1,428 @@
+/* =====================================
+   APPLIED JOBS - HIREHUB
+   BLACK + SHINY DOUBLE PURPLE
+===================================== */
+
+.applied-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 50px;
+    box-sizing: border-box;
+
+    background:
+        radial-gradient(circle at 90% 5%, #35104e, transparent 32%),
+        radial-gradient(circle at 5% 90%, #24103d, transparent 30%),
+        #08060d;
+
+    color: #f5edff;
+    font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+
+.applied-header {
+    margin-bottom: 25px;
+}
+
+.applied-header h1 {
+    color: white;
+    font-size: 29px;
+    margin: 0 0 8px;
+    text-shadow: 0 0 15px #a855f755;
+}
+
+.applied-header p {
+    color: #b9a8cc;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* SUMMARY */
+
+.applied-summary {
+    background: linear-gradient(110deg, #351064, #6826bd, #35104e);
+    padding: 20px;
+    border-radius: 13px;
+    margin-bottom: 25px;
+    border: 1px solid #8950bd;
+
+    box-shadow:
+        0 6px 22px #00000045,
+        inset 0 1px 0 #ffffff20;
+}
+
+.applied-summary h3 {
+    color: white;
+    font-size: 18px;
+    margin: 0;
+    text-shadow: 0 0 12px #e0aaff55;
+}
+
+/* JOB GRID */
+
+.applied-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    align-items: stretch;
+}
+
+/* JOB CARD */
+
+.applied-card {
+    position: relative;
+    overflow: hidden;
+    min-width: 0;
+
+    background: linear-gradient(
+        145deg,
+        #281537,
+        #1a1026,
+        #100b18
+    );
+
+    padding: 0;
+    border-radius: 15px;
+    border: 1px solid #684184;
+
+    box-shadow:
+        0 8px 22px #00000045,
+        inset 0 1px 0 #ffffff12;
+
+    transition: 0.3s;
+}
+
+/* SHINY TOP BORDER */
+
+.applied-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+
+    width: 100%;
+    height: 3px;
+
+    background: linear-gradient(
+        90deg,
+        #6523ad,
+        #c084fc,
+        #7133c7,
+        #e0aaff
+    );
+}
+
+.applied-card:hover {
+    transform: translateY(-5px);
+    border-color: #a855f7;
+
+    box-shadow:
+        0 12px 28px #00000065,
+        0 0 20px #8b35ed35;
+}
+
+/* COMPANY COVER */
+
+.applied-cover {
+    width: 100%;
+    height: 145px;
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at 80% 20%, #a855f755, transparent 45%),
+        linear-gradient(120deg, #251044, #563080, #21112f);
+}
+
+.applied-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.4s;
+}
+
+.applied-card:hover .applied-cover img {
+    transform: scale(1.04);
+}
+
+.applied-cover-placeholder {
+    width: 100%;
+    height: 100%;
+
+    background:
+        radial-gradient(circle at 80% 20%, #a855f755, transparent 45%),
+        linear-gradient(120deg, #251044, #563080, #21112f);
+}
+
+/* COMPANY LOGO + JOB TITLE */
+
+.applied-company-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 18px 0;
+}
+
+/* COMPANY LOGO */
+
+.applied-company-logo {
+    width: 58px;
+    min-width: 58px;
+    height: 58px;
+
+    border-radius: 13px;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(135deg, #7028ed, #c084fc);
+    border: 2px solid #a879d6;
+
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+
+    box-shadow: 0 0 15px #a855f755;
+}
+
+.applied-company-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* TOP SECTION */
+
+.applied-top {
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+
+    padding: 0;
+}
+
+.applied-top h2 {
+    color: white;
+    font-size: 15px;
+    margin: 0 0 7px;
+    overflow-wrap: anywhere;
+}
+
+.applied-top p {
+    color: #d0a5ff;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* APPLICATION STATUS */
+
+.applied-status {
+    flex-shrink: 0;
+
+    background: linear-gradient(135deg, #51266e, #321747);
+    border: 1px solid #8950bd;
+    color: #e5c7ff;
+
+    padding: 7px 9px;
+    border-radius: 20px;
+
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* INDUSTRY */
+
+.applied-industry {
+    color: #aa98bf;
+    font-size: 12px;
+    margin: 13px 18px 0;
+}
+
+/* JOB DETAILS */
+
+.applied-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin: 18px 18px;
+
+    color: #dfc8f7;
+    font-size: 11px;
+}
+
+.applied-details span {
+    background: linear-gradient(135deg, #352044, #241332);
+    border: 1px solid #50316b;
+
+    padding: 7px 9px;
+    border-radius: 7px;
+}
+
+/* DESCRIPTION */
+
+.applied-description {
+    color: #b7a9c6;
+    font-size: 12px;
+    line-height: 1.7;
+
+    margin: 0 18px 20px;
+    overflow-wrap: anywhere;
+
+    min-height: 55px;
+}
+
+/* BOTTOM SECTION */
+
+.applied-bottom {
+    border-top: 1px solid #432653;
+    padding: 15px 0 0;
+
+    margin: 15px 18px 18px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.applied-bottom h3 {
+    color: #d9aaff;
+    font-size: 16px;
+    margin: 0;
+
+    text-shadow: 0 0 12px #a855f755;
+}
+
+.applied-bottom span {
+    color: #aa98bf;
+    font-size: 11px;
+}
+
+/* EMPTY STATE */
+
+.applied-empty {
+    background: linear-gradient(
+        145deg,
+        #281537,
+        #1a1026,
+        #100b18
+    );
+
+    border: 1px solid #684184;
+    border-radius: 15px;
+
+    padding: 50px 20px;
+    text-align: center;
+
+    grid-column: 1 / -1;
+
+    box-shadow:
+        0 8px 22px #00000045,
+        inset 0 1px 0 #ffffff12;
+}
+
+.applied-empty h2 {
+    color: white;
+    margin: 0 0 10px;
+    font-size: 21px;
+}
+
+.applied-empty p {
+    color: #b7a9c6;
+    font-size: 13px;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+/* LAPTOP */
+
+@media(max-width: 1200px) {
+    .applied-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* TABLET */
+
+@media(max-width: 850px) {
+    .applied-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+    .applied-page {
+        padding: 18px;
+    }
+
+    .applied-header h1 {
+        font-size: 24px;
+    }
+
+    .applied-cover {
+        height: 125px;
+    }
+
+    .applied-company-row {
+        padding: 15px 14px 0;
+        gap: 10px;
+    }
+
+    .applied-company-logo {
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+    }
+
+    .applied-card {
+        border-radius: 13px;
+    }
+
+    .applied-top {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .applied-details {
+        margin: 18px 14px;
+    }
+
+    .applied-industry {
+        margin-left: 14px;
+        margin-right: 14px;
+    }
+
+    .applied-description {
+        margin-left: 14px;
+        margin-right: 14px;
+    }
+
+    .applied-bottom {
+        margin-left: 14px;
+        margin-right: 14px;
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media(max-width: 450px) {
+    .applied-list {
+        grid-template-columns: 1fr;
+    }
+}

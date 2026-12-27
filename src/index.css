@@ -1,0 +1,181 @@
+:root {
+    font-family: Arial, sans-serif;
+    color: #f5edff;
+    background: #08060d;
+
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    --purple: #8b35ed;
+    --purple-light: #b56aff;
+    --purple-dark: #421078;
+    --black: #08060d;
+    --card: #171020;
+    --border: #38234d;
+    --text: #f5edff;
+    --muted: #b6a9c7;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    background: var(--black);
+}
+
+body {
+    width: 100%;
+    min-width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    background:
+        radial-gradient(
+            circle at 15% 10%,
+            #35104e 0,
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 90% 85%,
+            #24103d 0,
+            transparent 35%
+        ),
+        #08060d;
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+#root {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    border: none;
+    text-align: left;
+    background: transparent;
+    box-sizing: border-box;
+}
+
+/* HEADINGS */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: Arial, sans-serif;
+    color: var(--text);
+}
+
+h1 {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin: 0 0 18px;
+}
+
+h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 12px;
+}
+
+h3 {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+p {
+    margin: 0;
+}
+
+/* INPUTS */
+
+input,
+textarea,
+select {
+    font-family: Arial, sans-serif;
+}
+
+/* BUTTONS */
+
+button {
+    font-family: Arial, sans-serif;
+}
+
+/* SHINY PURPLE SCROLLBAR */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #100b18;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+        180deg,
+        #b56aff,
+        #6829c5
+    );
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #c58aff;
+}
+
+/* REMOVE HORIZONTAL GAP */
+
+html,
+body,
+#root {
+    overflow-x: hidden;
+}
+
+/* SELECTION */
+
+::selection {
+    background: #8b35ed;
+    color: white;
+}
+
+
+/* Make browser scrollbar dark */
+html {
+    scrollbar-color: #8738d5 #08060d;
+    scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+    background: #08060d;
+}
+
+::-webkit-scrollbar-track {
+    background: #08060d !important;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+        180deg,
+        #c084fc,
+        #7025c5,
+        #351064
+    );
+    border-radius: 20px;
+    border: 2px solid #08060d;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #c084fc;
+}

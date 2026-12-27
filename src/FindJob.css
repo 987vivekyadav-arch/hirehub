@@ -1,0 +1,329 @@
+.findjob-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 50px;
+    box-sizing: border-box;
+    background:
+        radial-gradient(circle at 90% 5%, #35104e, transparent 32%),
+        radial-gradient(circle at 5% 90%, #24103d, transparent 30%),
+        #08060d;
+    color: #f5edff;
+    font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+
+.findjob-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.findjob-header h1 {
+    font-size: 29px;
+    margin: 0 0 8px;
+    color: white;
+}
+
+.findjob-header p {
+    margin: 0;
+    color: #b9a8cc;
+    font-size: 14px;
+}
+
+/* SEARCH */
+
+.findjob-search {
+    margin-bottom: 30px;
+}
+
+.findjob-search input {
+    width: 100%;
+    padding: 16px 19px;
+    border: 1px solid #512477;
+    border-radius: 10px;
+    outline: none;
+    background: #160e20;
+    color: white;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.findjob-search input::placeholder {
+    color: #a899b9;
+}
+
+.findjob-search input:focus {
+    border-color: #9b4bea;
+    box-shadow: 0 0 0 3px #9b4bea25;
+}
+
+/* HEADING */
+
+.findjob-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.findjob-heading h2 {
+    font-size: 21px;
+    margin: 0;
+    color: white;
+}
+
+.findjob-heading span {
+    color: #c084fc;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* JOB GRID - FIVE CARDS IN ONE ROW */
+
+.findjob-list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* JOB CARD */
+
+.findjob-card {
+    min-width: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(145deg, #030303, #080808, #070707);
+    border: 1px solid #684184;
+    border-radius: 13px;
+    padding: 0 12px 16px;
+    box-shadow:
+        0 8px 22px #00000045,
+        inset 0 1px 0 #ffffff10;
+    transition: 0.25s;
+    cursor: pointer;
+}
+
+.findjob-card:hover {
+    border-color: #a66bd0;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px #00000065;
+}
+
+/* COMPANY COVER */
+
+.findjob-company-cover {
+    width: calc(100% + 24px);
+    height: 105px;
+    margin-left: -12px;
+    overflow: hidden;
+    background: linear-gradient(120deg, #35104e, #6421b5, #24103d);
+    border-bottom: 1px solid #684184;
+}
+
+.findjob-company-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* COMPANY LOGO AND JOB TITLE */
+
+.findjob-card-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 12px 0 18px;
+    min-width: 0;
+}
+
+.findjob-company-logo {
+    width: 42px;
+    min-width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #6421b5, #9b4bea);
+    border: 1px solid #b77be9;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    font-weight: bold;
+    overflow: hidden;
+}
+
+.findjob-company-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.findjob-title {
+    flex: 1;
+    min-width: 0;
+}
+
+.findjob-title h3 {
+    margin: 0 0 6px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: white;
+    overflow-wrap: anywhere;
+}
+
+.findjob-title p {
+    margin: 0;
+    color: #c1b0d3;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+/* SAVE BUTTON */
+
+.findjob-save {
+    flex-shrink: 0;
+    width: 35px;
+    height: 42px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #ff4fa3;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.25s;
+}
+
+.findjob-save::before {
+    content: "♥";
+    font-size: 30px;
+    color: #ff4fa3;
+    text-shadow: 0 0 12px #ff4fa380;
+}
+
+.findjob-save:hover::before {
+    color: #ff80bd;
+    transform: scale(1.2);
+}
+
+/* JOB DETAILS */
+
+.findjob-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 14px;
+}
+
+.findjob-details span {
+    background: #21132f;
+    border: 1px solid #56336e;
+    padding: 7px 8px;
+    border-radius: 6px;
+    color: #ead8ff;
+    font-size: 10px;
+}
+
+/* DESCRIPTION */
+
+.findjob-description {
+    color: #c2b1d0;
+    font-size: 12px;
+    line-height: 1.6;
+    min-height: 60px;
+    overflow-wrap: anywhere;
+    margin: 0 0 15px;
+}
+
+/* CARD BOTTOM */
+
+.findjob-card-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    border-top: 1px solid #56336e;
+    padding-top: 14px;
+    margin-top: auto;
+}
+
+/* SALARY */
+
+.findjob-salary {
+    color: #e0b3ff;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+/* APPLY BUTTON */
+
+.findjob-apply {
+    width: 100%;
+    background: linear-gradient(100deg, #6421b5, #9b4bea);
+    color: white;
+    border: 1px solid #bd83fa;
+    padding: 11px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 12px;
+    transition: 0.2s;
+}
+
+.findjob-apply:hover {
+    background: linear-gradient(100deg, #8738d5, #bd83fa);
+    box-shadow: 0 0 15px #a855f755;
+}
+
+/* EMPTY */
+
+.findjob-empty {
+    background: #1a1026;
+    border: 1px solid #684184;
+    border-radius: 12px;
+    padding: 45px 20px;
+    text-align: center;
+    grid-column: 1 / -1;
+}
+
+.findjob-empty h3 {
+    color: white;
+}
+
+.findjob-empty p {
+    color: #b7a9c6;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1100px) {
+    .findjob-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 750px) {
+    .findjob-page {
+        padding: 18px;
+    }
+
+    .findjob-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 500px) {
+    .findjob-header h1 {
+        font-size: 24px;
+    }
+
+    .findjob-list {
+        grid-template-columns: 1fr;
+    }
+}
