@@ -19,6 +19,8 @@ import AppliedJob from "./AppliedJob"
 import HomeEmployer from "./HomeEmployer"
 import PortFolio from "./PortFolio.jsx"
 
+import FirstScreen from "./FirstScreen.jsx"
+
 
 import ViewProfile from "./ViewProfile"
 import SavedJob from "./SavedJob.jsx"
@@ -66,8 +68,12 @@ element={<Login/>}
 
 <Route element={<Topbar/>}>
 
-
 <Route path="/"
+element={<FirstScreen/>}
+/>
+
+
+<Route path="/home"
 element={<Home/>}
 />
 

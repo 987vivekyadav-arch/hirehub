@@ -57,7 +57,7 @@ function Layout() {
                         <>
  <NavLink
                         className="layout-link"
-                        to="/"
+                        to="/home"
                         end
                         onClick={function() {
                             setSidebar(false);
