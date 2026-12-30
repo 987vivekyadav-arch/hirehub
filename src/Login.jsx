@@ -58,7 +58,7 @@ function Login() {
                     <button
                         className="auth-button"
                         onClick={function() {
-                            fetch("http://localhost:5000/login", {
+                            fetch("https://hirehub-wvfe.onrender.com/login", {
                                 method: "POST",
                                 headers: {
                                     "Content-Type": "application/json"

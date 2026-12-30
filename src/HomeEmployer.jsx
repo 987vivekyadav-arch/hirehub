@@ -13,7 +13,7 @@ function HomeEmployer(){
 
     useEffect(function(){
 
-        fetch("http://localhost:5000/homeemployer",{
+        fetch("https://hirehub-wvfe.onrender.com/homeemployer",{
             method:"GET",
             headers:{
                 "Authorization":"Bearer "+localStorage.getItem("token")
@@ -98,7 +98,7 @@ function HomeEmployer(){
                     {company.cover && (
                         <img
                             className="employer-hero-image"
-                            src={"http://localhost:5000/uploads/"+company.cover}
+                            src={"https://hirehub-wvfe.onrender.com/uploads/"+company.cover}
                             alt="Company cover"
                         />
                     )}
@@ -128,7 +128,7 @@ function HomeEmployer(){
 
                             <img
                                 className="employer-logo"
-                                src={"http://localhost:5000/uploads/"+company.logo}
+                                src={"https://hirehub-wvfe.onrender.com/uploads/"+company.logo}
                                 alt="Company logo"
                             />
 

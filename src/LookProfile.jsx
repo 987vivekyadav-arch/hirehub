@@ -35,7 +35,7 @@ function LookProfile() {
 
     useEffect(function() {
 
-        fetch("http://localhost:5000/lookprofile/" + id, {
+        fetch("https://hirehub-wvfe.onrender.com/lookprofile/" + id, {
             method: "GET",
             headers: {
                 "Authorization": "Bearer " + localStorage.getItem("token")
@@ -69,7 +69,7 @@ function LookProfile() {
             return filename;
         }
 
-        return "http://localhost:5000/uploads/" + filename;
+        return "https://hirehub-wvfe.onrender.com/uploads/" + filename;
 
     }
 

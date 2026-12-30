@@ -57,7 +57,7 @@ function Network() {
 
     function getNetwork() {
 
-        fetch("http://localhost:5000/network", {
+        fetch("https://hirehub-wvfe.onrender.com/network", {
             method: "GET",
             headers: headers
         })
@@ -105,7 +105,7 @@ function Network() {
 
     function getRequests() {
 
-        fetch("http://localhost:5000/getconnect", {
+        fetch("https://hirehub-wvfe.onrender.com/getconnect", {
             method: "GET",
             headers: headers
         })
@@ -146,7 +146,7 @@ function Network() {
 
     function getConnections() {
 
-        fetch("http://localhost:5000/myconnection", {
+        fetch("https://hirehub-wvfe.onrender.com/myconnection", {
             method: "GET",
             headers: headers
         })
@@ -187,7 +187,7 @@ function Network() {
 
     function getFollowing() {
 
-        fetch("http://localhost:5000/getfollows", {
+        fetch("https://hirehub-wvfe.onrender.com/getfollows", {
             method: "GET",
             headers: headers
         })
@@ -285,7 +285,7 @@ function Network() {
             return item.photo
         }
 
-        return "http://localhost:5000/uploads/" +
+        return "https://hirehub-wvfe.onrender.com/uploads/" +
             item.photo.replace(/^\/?uploads\//, "")
 
     }
@@ -303,7 +303,7 @@ function Network() {
             return item.logo
         }
 
-        return "http://localhost:5000/uploads/" +
+        return "https://hirehub-wvfe.onrender.com/uploads/" +
             item.logo.replace(/^\/?uploads\//, "")
 
     }
@@ -352,7 +352,7 @@ function Network() {
             return oldLoading.concat([userId])
         })
 
-        fetch("http://localhost:5000/connect", {
+        fetch("https://hirehub-wvfe.onrender.com/connect", {
             method: "POST",
             headers: jsonHeaders,
             body: JSON.stringify({
@@ -410,7 +410,7 @@ function Network() {
 
     function acceptRequest(requestId) {
 
-        fetch("http://localhost:5000/acceptconnect", {
+        fetch("https://hirehub-wvfe.onrender.com/acceptconnect", {
             method: "POST",
             headers: jsonHeaders,
             body: JSON.stringify({
@@ -456,7 +456,7 @@ function Network() {
 
     function ignoreRequest(requestId) {
 
-        fetch("http://localhost:5000/ignorerequest", {
+        fetch("https://hirehub-wvfe.onrender.com/ignorerequest", {
             method: "POST",
             headers: jsonHeaders,
             body: JSON.stringify({
@@ -513,7 +513,7 @@ function Network() {
             return oldLoading.concat([userId])
         })
 
-        fetch("http://localhost:5000/follow", {
+        fetch("https://hirehub-wvfe.onrender.com/follow", {
             method: "POST",
             headers: jsonHeaders,
             body: JSON.stringify({

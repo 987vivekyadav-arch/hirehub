@@ -9,7 +9,7 @@ function Notifications(){
 
     useEffect(function(){
 
-        fetch("http://localhost:5000/notifications",{
+        fetch("https://hirehub-wvfe.onrender.com/notifications",{
             headers:{
                 "Authorization":"Bearer "+localStorage.getItem("token")
             }

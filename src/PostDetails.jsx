@@ -42,7 +42,7 @@ function PostDetails() {
 
         setLoading(true)
 
-        fetch("http://localhost:5000/postdetails/" + id, {
+        fetch("https://hirehub-wvfe.onrender.com/postdetails/" + id, {
             method: "GET",
             headers: {
                 "Authorization": "Bearer " + token
@@ -94,7 +94,7 @@ function PostDetails() {
 
         // CHECK WHETHER I FOLLOW THIS USER
 
-        fetch("http://localhost:5000/getfollows", {
+        fetch("https://hirehub-wvfe.onrender.com/getfollows", {
             method: "GET",
             headers: {
                 "Authorization": "Bearer " + token
@@ -126,7 +126,7 @@ function PostDetails() {
 
         // GET MY LIKES
 
-        fetch("http://localhost:5000/getmylikes", {
+        fetch("https://hirehub-wvfe.onrender.com/getmylikes", {
             method: "GET",
             headers: {
                 "Authorization": "Bearer " + token
@@ -164,7 +164,7 @@ function PostDetails() {
 
             // GET LIKES
 
-            fetch("http://localhost:5000/getlikes/" + post._id, {
+            fetch("https://hirehub-wvfe.onrender.com/getlikes/" + post._id, {
                 method: "GET",
                 headers: {
                     "Authorization": "Bearer " + token
@@ -196,7 +196,7 @@ function PostDetails() {
 
             // GET COMMENTS
 
-            fetch("http://localhost:5000/getcomments/" + post._id, {
+            fetch("https://hirehub-wvfe.onrender.com/getcomments/" + post._id, {
                 method: "GET",
                 headers: {
                     "Authorization": "Bearer " + token
@@ -248,7 +248,7 @@ function PostDetails() {
 
     function handleLike(postid) {
 
-        fetch("http://localhost:5000/like", {
+        fetch("https://hirehub-wvfe.onrender.com/like", {
             method: "POST",
             headers: headers,
             body: JSON.stringify({
@@ -335,7 +335,7 @@ function PostDetails() {
 
         setFollowLoading(true)
 
-        fetch("http://localhost:5000/follow", {
+        fetch("https://hirehub-wvfe.onrender.com/follow", {
             method: "POST",
             headers: headers,
             body: JSON.stringify({
@@ -440,7 +440,7 @@ function PostDetails() {
 
         })
 
-        fetch("http://localhost:5000/comment", {
+        fetch("https://hirehub-wvfe.onrender.com/comment", {
             method: "POST",
             headers: headers,
             body: JSON.stringify({
@@ -590,7 +590,7 @@ function PostDetails() {
         ? (
             photoValue.startsWith("http")
                 ? photoValue
-                : "http://localhost:5000/uploads/" + photoValue.replace(/^\/?uploads\//, "")
+                : "https://hirehub-wvfe.onrender.com/uploads/" + photoValue.replace(/^\/?uploads\//, "")
         )
         : ""
 
@@ -599,7 +599,7 @@ function PostDetails() {
         ? (
             account.cover.startsWith("http")
                 ? account.cover
-                : "http://localhost:5000/uploads/" + account.cover.replace(/^\/?uploads\//, "")
+                : "https://hirehub-wvfe.onrender.com/uploads/" + account.cover.replace(/^\/?uploads\//, "")
         )
         : ""
 
@@ -727,7 +727,7 @@ function PostDetails() {
                         ? (
                             post.photo.startsWith("http")
                                 ? post.photo
-                                : "http://localhost:5000/" + post.photo.replace(/^\/+/, "")
+                                : "https://hirehub-wvfe.onrender.com/" + post.photo.replace(/^\/+/, "")
                         )
                         : ""
 

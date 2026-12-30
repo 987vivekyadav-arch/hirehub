@@ -115,7 +115,7 @@ function CompanyProfile() {
             formData.append("gall", file);
         });
 
-        fetch("http://localhost:5000/companyprofile", {
+        fetch("https://hirehub-wvfe.onrender.com/companyprofile", {
             method: "POST",
             headers: {
                 "authorization": "Bearer " + localStorage.getItem("token")
@@ -147,7 +147,7 @@ function CompanyProfile() {
 
     useEffect(function() {
 
-        fetch("http://localhost:5000/companyprofile", {
+        fetch("https://hirehub-wvfe.onrender.com/companyprofile", {
             method: "GET",
             headers: {
                 "authorization": "Bearer " + localStorage.getItem("token")
@@ -180,17 +180,17 @@ function CompanyProfile() {
                 setTelegram(data.telegram || "");
 
                 if (data.cover) {
-                    setCoverPreview("http://localhost:5000/uploads/" + data.cover);
+                    setCoverPreview("https://hirehub-wvfe.onrender.com/uploads/" + data.cover);
                 }
 
                 if (data.logo) {
-                    setLogoPreview("http://localhost:5000/uploads/" + data.logo);
+                    setLogoPreview("https://hirehub-wvfe.onrender.com/uploads/" + data.logo);
                 }
 
                 if (data.gall && data.gall.length > 0) {
 
                     setGallPreview(data.gall.map(function(file) {
-                        return "http://localhost:5000/uploads/" + file;
+                        return "https://hirehub-wvfe.onrender.com/uploads/" + file;
                     }));
 
                 }

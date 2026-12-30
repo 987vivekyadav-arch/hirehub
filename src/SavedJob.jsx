@@ -21,7 +21,7 @@ function SavedJob() {
 
 
 function DeleteSavedJob(id){
-    fetch("http://localhost:5000/deletesavedjob",{
+    fetch("https://hirehub-wvfe.onrender.com/deletesavedjob",{
         method:"POST",
         headers:{"Content-Type":"application/json","Authorization":"Bearer "+localStorage.getItem("token")},
         body:JSON.stringify({
@@ -48,7 +48,7 @@ return response.json()
 
     useEffect(function() {
 
-        fetch("http://localhost:5000/getsavedjob", {
+        fetch("https://hirehub-wvfe.onrender.com/getsavedjob", {
             method: "GET",
             headers: {
                 "Authorization": "Bearer " + localStorage.getItem("token")
@@ -143,7 +143,7 @@ return response.json()
                                     {companydata && companydata.cover ? (
 
                                         <img
-                                            src={"http://localhost:5000/uploads/" + companydata.cover}
+                                            src={"https://hirehub-wvfe.onrender.com/uploads/" + companydata.cover}
                                             alt="Company Cover"
                                         />
 
@@ -162,7 +162,7 @@ return response.json()
                                         {companydata && companydata.logo ? (
 
                                             <img
-                                                src={"http://localhost:5000/uploads/" + companydata.logo}
+                                                src={"https://hirehub-wvfe.onrender.com/uploads/" + companydata.logo}
                                                 alt="Company Logo"
                                             />
 

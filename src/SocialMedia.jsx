@@ -44,7 +44,7 @@ function SocialMedia(){
 
     function loadPosts(){
 
-        fetch("http://localhost:5000/createpost",{
+        fetch("https://hirehub-wvfe.onrender.com/createpost",{
             method:"GET",
             headers:{
                 "authorization":"Bearer " + localStorage.getItem("token")
@@ -78,7 +78,7 @@ function SocialMedia(){
 
     useEffect(function(){
 
-        fetch("http://localhost:5000/getfollows",{
+        fetch("https://hirehub-wvfe.onrender.com/getfollows",{
             method:"GET",
             headers:{
                 "authorization":"Bearer " + localStorage.getItem("token")
@@ -108,7 +108,7 @@ function SocialMedia(){
 
     useEffect(function(){
 
-        fetch("http://localhost:5000/getmylikes",{
+        fetch("https://hirehub-wvfe.onrender.com/getmylikes",{
             method:"GET",
             headers:{
                 "authorization":"Bearer " + localStorage.getItem("token")
@@ -142,7 +142,7 @@ function SocialMedia(){
 
             // LOAD LIKES
 
-            fetch("http://localhost:5000/getlikes/" + item._id,{
+            fetch("https://hirehub-wvfe.onrender.com/getlikes/" + item._id,{
                 method:"GET",
                 headers:{
                     "authorization":"Bearer " + localStorage.getItem("token")
@@ -168,7 +168,7 @@ function SocialMedia(){
 
             // LOAD COMMENTS
 
-            fetch("http://localhost:5000/getcomments/" + item._id,{
+            fetch("https://hirehub-wvfe.onrender.com/getcomments/" + item._id,{
                 method:"GET",
                 headers:{
                     "authorization":"Bearer " + localStorage.getItem("token")
@@ -288,7 +288,7 @@ function SocialMedia(){
         setLoading(true)
         setMessage("")
 
-        fetch("http://localhost:5000/createpost",{
+        fetch("https://hirehub-wvfe.onrender.com/createpost",{
             method:"POST",
             headers:{
                 "authorization":"Bearer " + localStorage.getItem("token")
@@ -369,7 +369,7 @@ function SocialMedia(){
             return profile.photo
         }
 
-        return "http://localhost:5000/uploads/" + profile.photo
+        return "https://hirehub-wvfe.onrender.com/uploads/" + profile.photo
     }
 
 
@@ -730,7 +730,7 @@ function SocialMedia(){
                                                 className="feed-follow-button"
                                                 onClick={function(){
 
-                                                    fetch("http://localhost:5000/follow",{
+                                                    fetch("https://hirehub-wvfe.onrender.com/follow",{
                                                         method:"POST",
                                                         headers:{
                                                             "Content-Type":"application/json",
@@ -793,7 +793,7 @@ function SocialMedia(){
                                                 {item.photo &&
                                                     <img
                                                         className="feed-post-image"
-                                                        src={"http://localhost:5000" + item.photo}
+                                                        src={"https://hirehub-wvfe.onrender.com" + item.photo}
                                                         alt="Post"
                                                     />
                                                 }
@@ -851,7 +851,7 @@ function SocialMedia(){
                                                 className={isLiked ? "feed-like-button feed-liked" : "feed-like-button"}
                                                 onClick={function(){
 
-                                                    fetch("http://localhost:5000/like",{
+                                                    fetch("https://hirehub-wvfe.onrender.com/like",{
                                                         method:"POST",
                                                         headers:{
                                                             "Content-Type":"application/json",
@@ -1010,7 +1010,7 @@ function SocialMedia(){
                                                             return
                                                         }
 
-                                                        fetch("http://localhost:5000/comment",{
+                                                        fetch("https://hirehub-wvfe.onrender.com/comment",{
                                                             method:"POST",
                                                             headers:{
                                                                 "Content-Type":"application/json",

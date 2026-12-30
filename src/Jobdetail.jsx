@@ -13,7 +13,7 @@ function Jobdetail(){
 
     useEffect(function(){
 
-        fetch("http://localhost:5000/jobdetail/"+id,{
+        fetch("https://hirehub-wvfe.onrender.com/jobdetail/"+id,{
             method:"GET",
             headers:{
                 "Authorization":"Bearer "+localStorage.getItem("token")
@@ -45,10 +45,10 @@ function Jobdetail(){
         }
 
         if(photo.startsWith("/uploads/")){
-            return "http://localhost:5000"+photo
+            return "https://hirehub-wvfe.onrender.com"+photo
         }
 
-        return "http://localhost:5000/uploads/"+photo
+        return "https://hirehub-wvfe.onrender.com/uploads/"+photo
 
     }
 
@@ -273,7 +273,7 @@ function Jobdetail(){
                     className="jobdetail-apply"
                     onClick={function(){
 
-                        fetch("http://localhost:5000/apply",{
+                        fetch("https://hirehub-wvfe.onrender.com/apply",{
                             method:"POST",
                             headers:{
                                 "Content-Type":"application/json",

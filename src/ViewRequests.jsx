@@ -11,7 +11,7 @@ function ViewRequests() {
 
     useEffect(function() {
 
-        fetch("http://localhost:5000/viewrequests/" + id, {
+        fetch("https://hirehub-wvfe.onrender.com/viewrequests/" + id, {
             method: "GET",
             headers: {
                 "Authorization": "Bearer " + localStorage.getItem("token")
@@ -60,7 +60,7 @@ function ViewRequests() {
 
                                         <img
                                             className="viewrequests-photo"
-                                            src={"http://localhost:5000/uploads/" + item.photo}
+                                            src={"https://hirehub-wvfe.onrender.com/uploads/" + item.photo}
                                             alt={item.name}
                                         />
 

@@ -84,7 +84,7 @@ function Register() {
                         disabled={!status}
                         onClick={function() {
 
-                            fetch("http://localhost:5000/register", {
+                            fetch("https://hirehub-wvfe.onrender.com/register", {
                                 method: "POST",
                                 headers: {
                                     "Content-Type": "application/json"

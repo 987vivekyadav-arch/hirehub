@@ -10,7 +10,7 @@ function AppliedJob() {
 
     useEffect(function() {
 
-        fetch("http://localhost:5000/appliedjob", {
+        fetch("https://hirehub-wvfe.onrender.com/appliedjob", {
             method: "GET",
             headers: {
                 "Authorization": "Bearer " + localStorage.getItem("token")
@@ -57,7 +57,7 @@ function AppliedJob() {
                             <div className="applied-cover">
                                 {companydata && companydata.cover ? (
                                     <img
-                                        src={"http://localhost:5000/uploads/" + companydata.cover}
+                                        src={"https://hirehub-wvfe.onrender.com/uploads/" + companydata.cover}
                                         alt="Company cover"
                                     />
                                 ) : (
@@ -70,7 +70,7 @@ function AppliedJob() {
                                 <div className="applied-company-logo">
                                     {companydata && companydata.logo ? (
                                         <img
-                                            src={"http://localhost:5000/uploads/" + companydata.logo}
+                                            src={"https://hirehub-wvfe.onrender.com/uploads/" + companydata.logo}
                                             alt="Company logo"
                                         />
                                     ) : (

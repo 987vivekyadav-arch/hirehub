@@ -21,7 +21,7 @@ function ManageJobs(){
 
     React.useEffect(function(){
 
-        fetch("http://localhost:5000/managejobs",{
+        fetch("https://hirehub-wvfe.onrender.com/managejobs",{
             method:"GET",
             headers:{
                 "Authorization":"Bearer "+localStorage.getItem("token")
@@ -49,7 +49,7 @@ function ManageJobs(){
             return;
         }
 
-        fetch("http://localhost:5000/deletemanagejob",{
+        fetch("https://hirehub-wvfe.onrender.com/deletemanagejob",{
             method:"POST",
             headers:{
                 "Content-Type":"application/json",
@@ -127,7 +127,7 @@ function ManageJobs(){
 
     function SaveEdit(){
 
-        fetch("http://localhost:5000/editmanagejob",{
+        fetch("https://hirehub-wvfe.onrender.com/editmanagejob",{
             method:"POST",
             headers:{
                 "Content-Type":"application/json",

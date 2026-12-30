@@ -53,7 +53,7 @@ const[workexperiences,setWorkExperiences]=React.useState([]);
 // GET PROFILE
 React.useEffect(function(){
 
-fetch("http://localhost:5000/profile",{
+fetch("https://hirehub-wvfe.onrender.com/profile",{
 method:"GET",
 headers:{
 authorization:"Bearer "+localStorage.getItem("token")
@@ -90,8 +90,8 @@ setGrade(data.grade || "");
 
 setWorkExperiences(data.workexperiences || []);
 
-setCoverUrl(data.cover ? "http://localhost:5000/uploads/"+data.cover : "");
-setPhotoUrl(data.photo ? "http://localhost:5000/uploads/"+data.photo : "");
+setCoverUrl(data.cover ? "https://hirehub-wvfe.onrender.com/uploads/"+data.cover : "");
+setPhotoUrl(data.photo ? "https://hirehub-wvfe.onrender.com/uploads/"+data.photo : "");
 
 })
 .catch(function(error){
@@ -146,7 +146,7 @@ formData.append("grade",grade);
 formData.append("workexperiences",JSON.stringify(workexperiences));
 
 
-fetch("http://localhost:5000/profile",{
+fetch("https://hirehub-wvfe.onrender.com/profile",{
 method:"POST",
 headers:{
 authorization:"Bearer "+localStorage.getItem("token")

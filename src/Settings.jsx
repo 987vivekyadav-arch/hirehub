@@ -35,7 +35,7 @@ function Setting(){
     // Load Settings
     React.useEffect(function(){
 
-        fetch("http://localhost:5000/settings",{
+        fetch("https://hirehub-wvfe.onrender.com/settings",{
             method:"GET",
             headers:{
                 "Authorization":"Bearer "+localStorage.getItem("token")
@@ -95,7 +95,7 @@ function Setting(){
 
             setSaving(true)
 
-            fetch("http://localhost:5000/settings/password",{
+            fetch("https://hirehub-wvfe.onrender.com/settings/password",{
                 method:"POST",
                 headers:{
                     "Content-Type":"application/json",
@@ -142,7 +142,7 @@ function Setting(){
 
         setSaving(true)
 
-        fetch("http://localhost:5000/settings",{
+        fetch("https://hirehub-wvfe.onrender.com/settings",{
             method:"POST",
             headers:{
                 "Content-Type":"application/json",

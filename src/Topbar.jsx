@@ -10,7 +10,7 @@ function Topbar(){
 
     React.useEffect(function(){
 
-        fetch("http://localhost:5000/topbar",{
+        fetch("https://hirehub-wvfe.onrender.com/topbar",{
             method:"GET",
             headers:{
                 "Authorization":"Bearer "+localStorage.getItem("token")
@@ -61,10 +61,10 @@ function Topbar(){
         }
 
         if(photo.startsWith("/uploads/")){
-            return "http://localhost:5000"+photo
+            return "https://hirehub-wvfe.onrender.com"+photo
         }
 
-        return "http://localhost:5000/uploads/"+photo
+        return "https://hirehub-wvfe.onrender.com/uploads/"+photo
 
     }
 

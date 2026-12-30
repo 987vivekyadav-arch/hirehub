@@ -45,7 +45,7 @@ function ViewProfile() {
 
     React.useEffect(function() {
 
-        fetch("http://localhost:5000/viewprofile", {
+        fetch("https://hirehub-wvfe.onrender.com/viewprofile", {
             method: "GET",
             headers: {
                 "Authorization": "Bearer " + localStorage.getItem("token")
@@ -79,7 +79,7 @@ function ViewProfile() {
             return filename;
         }
 
-        return "http://localhost:5000/uploads/" + filename;
+        return "https://hirehub-wvfe.onrender.com/uploads/" + filename;
 
     }
 

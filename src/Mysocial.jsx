@@ -38,7 +38,7 @@ function Mysocial() {
 
         setLoading(true)
 
-        fetch("http://localhost:5000/mysocial", {
+        fetch("https://hirehub-wvfe.onrender.com/mysocial", {
             method: "GET",
             headers: {
                 "Authorization": "Bearer " + token
@@ -86,7 +86,7 @@ function Mysocial() {
             return
         }
 
-        fetch("http://localhost:5000/getmylikes", {
+        fetch("https://hirehub-wvfe.onrender.com/getmylikes", {
             method: "GET",
             headers: {
                 "Authorization": "Bearer " + token
@@ -113,7 +113,7 @@ function Mysocial() {
 
             // GET POST LIKES
 
-            fetch("http://localhost:5000/getlikes/" + post._id, {
+            fetch("https://hirehub-wvfe.onrender.com/getlikes/" + post._id, {
                 method: "GET",
                 headers: {
                     "Authorization": "Bearer " + token
@@ -145,7 +145,7 @@ function Mysocial() {
 
             // GET POST COMMENTS
 
-            fetch("http://localhost:5000/getcomments/" + post._id, {
+            fetch("https://hirehub-wvfe.onrender.com/getcomments/" + post._id, {
                 method: "GET",
                 headers: {
                     "Authorization": "Bearer " + token
@@ -197,7 +197,7 @@ function Mysocial() {
 
     function handleLike(postid) {
 
-        fetch("http://localhost:5000/like", {
+        fetch("https://hirehub-wvfe.onrender.com/like", {
             method: "POST",
             headers: headers,
             body: JSON.stringify({
@@ -322,7 +322,7 @@ function Mysocial() {
 
         })
 
-        fetch("http://localhost:5000/comment", {
+        fetch("https://hirehub-wvfe.onrender.com/comment", {
             method: "POST",
             headers: headers,
             body: JSON.stringify({
@@ -474,7 +474,7 @@ function Mysocial() {
         ? (
             photoValue.startsWith("http")
                 ? photoValue
-                : "http://localhost:5000/uploads/" + photoValue.replace(/^\/?uploads\//, "")
+                : "https://hirehub-wvfe.onrender.com/uploads/" + photoValue.replace(/^\/?uploads\//, "")
         )
         : ""
 
@@ -483,7 +483,7 @@ function Mysocial() {
         ? (
             account.cover.startsWith("http")
                 ? account.cover
-                : "http://localhost:5000/uploads/" + account.cover.replace(/^\/?uploads\//, "")
+                : "https://hirehub-wvfe.onrender.com/uploads/" + account.cover.replace(/^\/?uploads\//, "")
         )
         : ""
 
@@ -630,7 +630,7 @@ function Mysocial() {
                         ? (
                             post.photo.startsWith("http")
                                 ? post.photo
-                                : "http://localhost:5000/" + post.photo.replace(/^\/+/, "")
+                                : "https://hirehub-wvfe.onrender.com/" + post.photo.replace(/^\/+/, "")
                         )
                         : ""
 

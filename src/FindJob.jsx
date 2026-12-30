@@ -13,7 +13,7 @@ const navigate=useNavigate()
 
     useEffect(function() {
 
-        fetch("http://localhost:5000/findjobs", {
+        fetch("https://hirehub-wvfe.onrender.com/findjobs", {
             method: "GET",
             headers: {
                 "Authorization": "Bearer " + localStorage.getItem("token")
@@ -102,7 +102,7 @@ const navigate=useNavigate()
 
                                 {companydata && companydata.cover && (
                                     <img
-                                        src={"http://localhost:5000/uploads/" + companydata.cover}
+                                        src={"https://hirehub-wvfe.onrender.com/uploads/" + companydata.cover}
                                         alt="Company Cover"
                                     />
                                 )}
@@ -124,7 +124,7 @@ const navigate=useNavigate()
                                     {companydata && companydata.logo ? (
 
                                         <img
-                                            src={"http://localhost:5000/uploads/" + companydata.logo}
+                                            src={"https://hirehub-wvfe.onrender.com/uploads/" + companydata.logo}
                                             alt="Company Logo"
                                         />
 
@@ -195,7 +195,7 @@ const navigate=useNavigate()
                                     className="findjob-apply"
                                     onClick={function() {
 
-                                        fetch("http://localhost:5000/apply", {
+                                        fetch("https://hirehub-wvfe.onrender.com/apply", {
                                             method: "POST",
                                             headers: {
                                                 "Content-Type": "application/json",

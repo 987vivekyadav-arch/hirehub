@@ -187,7 +187,7 @@ function PostJob() {
                                 description:description
                             };
 
-                            fetch("http://localhost:5000/postjob",{
+                            fetch("https://hirehub-wvfe.onrender.com/postjob",{
                                 method:"POST",
                                 headers:{
                                     "Content-Type":"application/json",

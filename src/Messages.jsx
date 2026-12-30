@@ -17,7 +17,7 @@ function Messages(){
 
     useEffect(function(){
 
-        fetch("http://localhost:5000/messages",{
+        fetch("https://hirehub-wvfe.onrender.com/messages",{
             method:"GET",
             headers:{
                 "Authorization":"Bearer "+localStorage.getItem("token")
@@ -61,7 +61,7 @@ function Messages(){
         setMessageLoading(true)
         setMessages([])
 
-        fetch("http://localhost:5000/getmessages/"+selectedUser.userid,{
+        fetch("https://hirehub-wvfe.onrender.com/getmessages/"+selectedUser.userid,{
             method:"GET",
             headers:{
                 "Authorization":"Bearer "+localStorage.getItem("token")
@@ -115,7 +115,7 @@ function Messages(){
             return item.photo
         }
 
-        return "http://localhost:5000/uploads/"+item.photo
+        return "https://hirehub-wvfe.onrender.com/uploads/"+item.photo
 
     }
 
@@ -132,7 +132,7 @@ function Messages(){
 
         setSending(true)
 
-        fetch("http://localhost:5000/send",{
+        fetch("https://hirehub-wvfe.onrender.com/send",{
             method:"POST",
             headers:{
                 "Content-Type":"application/json",

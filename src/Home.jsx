@@ -12,7 +12,7 @@ function Home(){
 
     useEffect(function(){
 
-        fetch("http://localhost:5000/home",{
+        fetch("https://hirehub-wvfe.onrender.com/home",{
             method:"GET",
             headers:{
                 "Authorization":"Bearer "+localStorage.getItem("token")
@@ -146,7 +146,7 @@ function Home(){
                              onClick={function(){
                                 navigate("/mysocial")
                             }}
-                            src={"http://localhost:5000/uploads/"+profile.photo}
+                            src={"https://hirehub-wvfe.onrender.com/uploads/"+profile.photo}
                             alt="Profile"
                           
                         />
@@ -177,7 +177,7 @@ function Home(){
 
                         <img
                             className="home-cover-photo"
-                            src={"http://localhost:5000/uploads/"+profile.cover}
+                            src={"https://hirehub-wvfe.onrender.com/uploads/"+profile.cover}
                             alt="Profile cover"
                         />
 
@@ -230,7 +230,7 @@ function Home(){
 
                         <img
                             className="home-profile-photo"
-                            src={"http://localhost:5000/uploads/"+profile.photo}
+                            src={"https://hirehub-wvfe.onrender.com/uploads/"+profile.photo}
                             alt="Profile"
                         />
 
@@ -451,7 +451,7 @@ function Home(){
 
                                         e.stopPropagation();
 
-                                        fetch("http://localhost:5000/apply",{
+                                        fetch("https://hirehub-wvfe.onrender.com/apply",{
                                             method:"POST",
                                             headers:{
                                                 "Content-Type":"application/json",

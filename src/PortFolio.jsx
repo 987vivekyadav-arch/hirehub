@@ -45,7 +45,7 @@ function Portfolio() {
 
     React.useEffect(function() {
 
-        fetch("http://localhost:5000/viewprofile", {
+        fetch("https://hirehub-wvfe.onrender.com/viewprofile", {
             headers:{
                 "Authorization":"Bearer " + localStorage.getItem("token")
             }
@@ -133,7 +133,7 @@ function Portfolio() {
         formdata.append("youtube", youtube);
         formdata.append("website", website);
 
-        fetch("http://localhost:5000/portfolio", {
+        fetch("https://hirehub-wvfe.onrender.com/portfolio", {
             method:"POST",
             headers:{
                 "Authorization":"Bearer " + localStorage.getItem("token")
