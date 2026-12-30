@@ -64,13 +64,16 @@ element={<Login/>}
 />
 
 
+<Route path="/"
+element={<FirstScreen/>}
+/>
+
+
+
 <Route element={<Layout/>}>
 
 <Route element={<Topbar/>}>
 
-<Route path="/"
-element={<FirstScreen/>}
-/>
 
 
 <Route path="/home"
