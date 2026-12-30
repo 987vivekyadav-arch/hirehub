@@ -15,7 +15,7 @@ html, body, #root {
     isolation: isolate;
     width: 100%;
     min-height: 100vh;
-    padding: 45px 45px 60px;
+    padding: 65px 65px 60px;
     overflow: hidden;
     background:
         radial-gradient(ellipse at 15% 0%,rgba(124,49,175,0.17),transparent 38%),
@@ -161,7 +161,7 @@ html, body, #root {
     align-items: center;
     background:
         radial-gradient(ellipse at 85% 20%,rgba(160,68,232,0.42),transparent 45%),
-        linear-gradient(115deg,#210b38,#51108b,#6421b5);
+        linear-gradient(115deg,#380b2e,#51108b,#6421b5);
     border: 1px solid rgba(190,130,255,0.6);
     box-shadow:
         0 22px 48px rgba(0,0,0,0.42),
@@ -499,6 +499,8 @@ html, body, #root {
     position: relative;
     margin-bottom: 38px;
     perspective: 1400px;
+    
+
 }
 
 .home-action-heading {
@@ -560,6 +562,7 @@ html, body, #root {
     display: grid;
     grid-template-columns: repeat(2,minmax(0,1fr));
     gap: 22px;
+    
 }
 
 .home-action-card {
@@ -572,7 +575,7 @@ html, body, #root {
     border: 1px solid rgba(184,130,226,0.4);
     background:
         radial-gradient(ellipse at 90% 0%,rgba(174,95,230,0.25),transparent 42%),
-        linear-gradient(145deg,#39204d 0%,#21112f 48%,#100a18 100%);
+        linear-gradient(145deg,#4d203c 0%,#21112f 48%,#100a18 100%);
     cursor: pointer;
     display: flex;
     flex-direction: column;
@@ -645,6 +648,9 @@ html, body, #root {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
+    
+
+    
 }
 
 .home-action-number {
@@ -760,25 +766,25 @@ html, body, #root {
 .home-action-find {
     background:
         radial-gradient(ellipse at 90% 0%,rgba(180,100,255,0.3),transparent 48%),
-        linear-gradient(145deg,#43205e,#21112f 55%,#100a18);
+        linear-gradient(145deg,#f00ef0,#21112f 55%,#080808);
 }
 
 .home-action-saved {
     background:
         radial-gradient(ellipse at 90% 0%,rgba(208,91,219,0.25),transparent 48%),
-        linear-gradient(145deg,#402047,#21112f 55%,#100a18);
+        linear-gradient(145deg,#f00ef0,#21112f 55%,#080808);
 }
 
 .home-action-applied {
     background:
         radial-gradient(ellipse at 90% 0%,rgba(132,80,220,0.3),transparent 48%),
-        linear-gradient(145deg,#342052,#21112f 55%,#100a18);
+     linear-gradient(145deg,#f00ef0,#21112f 55%,#080808);
 }
 
 .home-action-profile {
     background:
         radial-gradient(ellipse at 90% 0%,rgba(160,68,232,0.28),transparent 48%),
-        linear-gradient(145deg,#472253,#21112f 55%,#100a18);
+        linear-gradient(145deg,#f00ef0,#21112f 55%,#080808);
 }
 
 

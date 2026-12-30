@@ -143,14 +143,19 @@ function Home(){
 
                         <img
                             className="home-avatar"
+                             onClick={function(){
+                                navigate("/mysocial")
+                            }}
                             src={"http://localhost:5000/uploads/"+profile.photo}
                             alt="Profile"
+                          
                         />
 
                     ) : (
 
                         <span className="home-avatar">
                             {profile.name ? profile.name.charAt(0).toUpperCase() : "U"}
+                             
                         </span>
 
                     )}
@@ -278,36 +283,7 @@ function Home(){
             </div>
 
 
-            {/* CATEGORIES */}
-
-            <div className="home-categories">
-
-                {categories.map(function(item,index){
-
-                    return(
-
-                        <div
-                            className="home-category"
-                            key={index}
-                            onClick={function(){
-                                navigate("/findjobs");
-                            }}
-                        >
-
-                            <span>
-                                {["⌘","✦","⚙","☏","▥","♡","▤","⊞"][index]}
-                            </span>
-
-                            <p>{item}</p>
-
-                        </div>
-
-                    );
-
-                })}
-
-            </div>
-
+        
 
             {/* LARGE QUICK ACTION ADVERTISEMENT CARDS */}
 
@@ -381,6 +357,37 @@ function Home(){
                 </div>
 
             </div>
+
+                {/* CATEGORIES */}
+
+            <div className="home-categories">
+
+                {categories.map(function(item,index){
+
+                    return(
+
+                        <div
+                            className="home-category"
+                            key={index}
+                            onClick={function(){
+                                navigate("/findjobs");
+                            }}
+                        >
+
+                            <span>
+                                {["⌘","✦","⚙","☏","▥","♡","▤","⊞"][index]}
+                            </span>
+
+                            <p>{item}</p>
+
+                        </div>
+
+                    );
+
+                })}
+
+            </div>
+
 
 
             {/* RECOMMENDED JOBS */}
