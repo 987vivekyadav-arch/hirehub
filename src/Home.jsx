@@ -10,8 +10,6 @@ function Home(){
     const [search,setSearch] = React.useState("");
     const [profile,setProfile] = React.useState({});
 
-    const[active,setActive]=React.useState(false)
-
     useEffect(function(){
 
         fetch("http://localhost:5000/home",{
@@ -30,6 +28,9 @@ function Home(){
             setJobs(data.data || []);
             setProfile(data.profile || {});
 
+        })
+        .catch(function(error){
+            console.log(error);
         });
 
     },[]);
@@ -77,6 +78,46 @@ function Home(){
     );
 
 
+    const quickActions = [
+        {
+            number:"01",
+            icon:"⌕",
+            title:"Find Your Next Job",
+            description:"Explore exciting career opportunities and discover jobs that match your skills.",
+            label:"EXPLORE JOBS",
+            path:"/findjobs",
+            className:"home-action-find"
+        },
+        {
+            number:"02",
+            icon:"♡",
+            title:"Saved Opportunities",
+            description:"Keep your favourite jobs together and return to them whenever you want.",
+            label:"VIEW SAVED JOBS",
+            path:"/savedjobs",
+            className:"home-action-saved"
+        },
+        {
+            number:"03",
+            icon:"▤",
+            title:"My Applications",
+            description:"Track your applications and stay updated on your job search journey.",
+            label:"TRACK APPLICATIONS",
+            path:"/appliedjob",
+            className:"home-action-applied"
+        },
+        {
+            number:"04",
+            icon:"♙",
+            title:"Build Your Profile",
+            description:"Show employers your experience, skills and professional strengths.",
+            label:"UPDATE PROFILE",
+            path:"/profile",
+            className:"home-action-profile"
+        }
+    ];
+
+
     return(
 
         <div className="home-page">
@@ -103,6 +144,7 @@ function Home(){
                         <img
                             className="home-avatar"
                             src={"http://localhost:5000/uploads/"+profile.photo}
+                            alt="Profile"
                         />
 
                     ) : (
@@ -131,11 +173,16 @@ function Home(){
                         <img
                             className="home-cover-photo"
                             src={"http://localhost:5000/uploads/"+profile.cover}
+                            alt="Profile cover"
                         />
 
                     )}
 
                     <div className="home-hero-content">
+
+                        <span className="home-hero-label">
+                            YOUR CAREER STARTS HERE
+                        </span>
 
                         <h1>
                             Find Your<br/>
@@ -150,29 +197,36 @@ function Home(){
                         <button onClick={function(){
                             navigate("/findjobs");
                         }}>
-                            Find Jobs →
+                            Find Jobs <span>→</span>
                         </button>
 
                     </div>
+
+                    <div className="home-hero-decoration"></div>
 
                 </div>
 
 
                 {/* PROFILE CARD */}
 
-                <div className="home-profile-card"
-                onClick={function(){
-                  navigate("/viewprofile")
-                }}
+                <div
+                    className="home-profile-card"
+                    onClick={function(){
+                        navigate("/viewprofile");
+                    }}
                 >
 
-                    <h3>My Profile</h3>
+                    <div className="home-profile-heading">
+                        <span>YOUR ACCOUNT</span>
+                        <b>✦</b>
+                    </div>
 
                     {profile.photo ? (
 
                         <img
                             className="home-profile-photo"
                             src={"http://localhost:5000/uploads/"+profile.photo}
+                            alt="Profile"
                         />
 
                     ) : (
@@ -210,9 +264,12 @@ function Home(){
                         Complete your profile to improve your chances.
                     </p>
 
-                    <button onClick={function(){
-                        navigate("/profile");
-                    }}>
+                    <button
+                        onClick={function(e){
+                            e.stopPropagation();
+                            navigate("/profile");
+                        }}
+                    >
                         ✎ View Profile
                     </button>
 
@@ -252,7 +309,81 @@ function Home(){
             </div>
 
 
-            {/* CONTENT */}
+            {/* LARGE QUICK ACTION ADVERTISEMENT CARDS */}
+
+            <div className="home-action-section">
+
+                <div className="home-action-heading">
+
+                    <div>
+                        <span>YOUR CAREER TOOLKIT</span>
+                        <h2>Everything You Need, <b>In One Place.</b></h2>
+                        <p>Take the next step towards your professional goals.</p>
+                    </div>
+
+                    <div className="home-action-heading-icon">
+                        ✧
+                    </div>
+
+                </div>
+
+
+                <div className="home-action-grid">
+
+                    {quickActions.map(function(item){
+
+                        return(
+
+                            <div
+                                className={"home-action-card "+item.className}
+                                key={item.number}
+                                onClick={function(){
+                                    navigate(item.path);
+                                }}
+                            >
+
+                                <div className="home-action-card-top">
+
+                                    <span className="home-action-number">
+                                        {item.number}
+                                    </span>
+
+                                    <span className="home-action-icon">
+                                        {item.icon}
+                                    </span>
+
+                                </div>
+
+                                <div className="home-action-card-content">
+
+                                    <h3>{item.title}</h3>
+
+                                    <p>{item.description}</p>
+
+                                </div>
+
+                                <div className="home-action-card-bottom">
+
+                                    <span>{item.label}</span>
+
+                                    <b>↗</b>
+
+                                </div>
+
+                                <div className="home-action-card-glow"></div>
+
+                            </div>
+
+                        );
+
+                    })}
+
+                </div>
+
+            </div>
+
+
+            {/* RECOMMENDED JOBS */}
 
             <div className="home-content-grid">
 
@@ -260,7 +391,10 @@ function Home(){
 
                     <div className="home-section-title">
 
-                        <h2>Recommended Jobs</h2>
+                        <div>
+                            <span>CAREER OPPORTUNITIES</span>
+                            <h2>Recommended Jobs</h2>
+                        </div>
 
                         <button onClick={function(){
                             navigate("/findjobs");
@@ -275,10 +409,12 @@ function Home(){
 
                         return(
 
-                            <div className="home-job-card" key={item._id}
-                             onClick={function(){
-                            navigate("/jobdetail/"+item._id)
-                        }}
+                            <div
+                                className="home-job-card"
+                                key={item._id}
+                                onClick={function(){
+                                    navigate("/jobdetail/"+item._id);
+                                }}
                             >
 
                                 <div className="home-company-icon">
@@ -304,7 +440,9 @@ function Home(){
 
                                 <button
                                     className="home-apply"
-                                    onClick={function(){
+                                    onClick={function(e){
+
+                                        e.stopPropagation();
 
                                         fetch("http://localhost:5000/apply",{
                                             method:"POST",
@@ -321,6 +459,10 @@ function Home(){
                                         })
                                         .then(function(data){
                                             alert(data.message || "Application submitted");
+                                        })
+                                        .catch(function(error){
+                                            console.log(error);
+                                            alert("Something went wrong");
                                         });
 
                                     }}
@@ -339,6 +481,8 @@ function Home(){
 
                         <div className="home-empty">
 
+                            <div>✧</div>
+
                             <h3>No Recommended Jobs</h3>
 
                             <p>
@@ -348,7 +492,7 @@ function Home(){
                             <button onClick={function(){
                                 navigate("/findjobs");
                             }}>
-                                Explore Jobs
+                                Explore Jobs →
                             </button>
 
                         </div>
@@ -358,64 +502,31 @@ function Home(){
                 </div>
 
 
-                {/* RIGHT SECTION */}
+                {/* BOOST CARD */}
 
-                <div className="home-right-section">
+                <div className="home-boost-card">
 
-                    <div className="home-quick-card">
-
-                        <h2>Quick Actions</h2>
-
-                        <div onClick={function(){
-                            navigate("/findjobs");
-                        }}>
-                            <span>⌕</span>
-                            Find Jobs
-                            <b>›</b>
-                        </div>
-
-                        <div onClick={function(){
-                            navigate("/savedjobs");
-                        }}>
-                            <span>♡</span>
-                            Saved Jobs
-                            <b>›</b>
-                        </div>
-
-                        <div onClick={function(){
-                            navigate("/appliedjob");
-                        }}>
-                            <span>▤</span>
-                            Applied Jobs
-                            <b>›</b>
-                        </div>
-
-                        <div onClick={function(){
-                            navigate("/profile");
-                        }}>
-                            <span>♙</span>
-                            Update Profile
-                            <b>›</b>
-                        </div>
-
+                    <div className="home-boost-icon">
+                        🚀
                     </div>
 
+                    <span>YOUR NEXT STEP</span>
 
-                    <div className="home-boost-card">
+                    <h3>Make Your Profile Stand Out</h3>
 
-                        <span>🚀</span>
+                    <p>
+                        Complete your profile, highlight your skills
+                        and upload your resume to help employers
+                        discover your potential.
+                    </p>
 
-                        <div>
+                    <button onClick={function(){
+                        navigate("/profile");
+                    }}>
+                        Improve My Profile <b>→</b>
+                    </button>
 
-                            <h3>Boost Your Chances</h3>
-
-                            <p>
-                                Complete your profile and upload your resume.
-                            </p>
-
-                        </div>
-
-                    </div>
+                    <div className="home-boost-decoration">✦</div>
 
                 </div>
 
