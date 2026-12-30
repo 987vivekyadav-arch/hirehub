@@ -17,7 +17,7 @@ import ManageJobs from "./ManageJobs"
 import AppliedJob from "./AppliedJob"
 
 import HomeEmployer from "./HomeEmployer"
-import PortFolio from "./Portfolio"
+import PortFolio from "./PortFolio.jsx"
 
 
 import ViewProfile from "./ViewProfile"
