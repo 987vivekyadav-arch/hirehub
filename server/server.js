@@ -6,6 +6,8 @@ import jwt from "jsonwebtoken"
 import multer from "multer"
 import path from "path"
 import { fileURLToPath } from "url"
+import { v2 as cloudinary } from "cloudinary"
+import { CloudinaryStorage } from "multer-storage-cloudinary"
 import verify from "./verify.js"
 
 import UsersModel from "./users.js"
@@ -44,9 +46,45 @@ mongoose.connect(process.env.MONGO_URI)
 app.use(express.json())
 app.use(cors())
 
+// Keep old local uploads accessible
 app.use("/uploads",express.static(path.join(__dirname,"uploads")))
 
-const upload=multer({dest:path.join(__dirname,"uploads/")})
+
+// CLOUDINARY CONFIGURATION
+
+cloudinary.config({
+    cloud_name:process.env.CLOUDINARY_CLOUD_NAME,
+    api_key:process.env.CLOUDINARY_API_KEY,
+    api_secret:process.env.CLOUDINARY_API_SECRET
+})
+
+
+// CLOUDINARY STORAGE FOR IMAGES
+
+const imageStorage=new CloudinaryStorage({
+    cloudinary:cloudinary,
+    params:{
+        folder:"hirehub",
+        allowed_formats:["jpg","jpeg","png","webp"]
+    }
+})
+
+const upload=multer({storage:imageStorage})
+
+
+// CLOUDINARY STORAGE FOR PORTFOLIO FILES
+
+const portfolioStorage=new CloudinaryStorage({
+    cloudinary:cloudinary,
+    params:{
+        folder:"hirehub/portfolio",
+        resource_type:"auto",
+        allowed_formats:["jpg","jpeg","png","webp","pdf"]
+    }
+})
+
+const portfolioUpload=multer({storage:portfolioStorage})
+
 
 
 /* GET ACCOUNT DETAILS */
@@ -150,16 +188,16 @@ app.post(
         }
 
         if(req.files.cover){
-            update.cover=req.files.cover[0].filename
+            update.cover=req.files.cover[0].path
         }
 
         if(req.files.logo){
-            update.logo=req.files.logo[0].filename
+            update.logo=req.files.logo[0].path
         }
 
         if(req.files.gall){
             update.gall=req.files.gall.map(function(file){
-                return file.filename
+                return file.path
             })
         }
 
@@ -214,11 +252,11 @@ app.post(
             workexperiences:JSON.parse(req.body.workexperiences || "[]"),
 
             cover:req.files.cover
-                ? req.files.cover[0].filename
+                ? req.files.cover[0].path
                 : "",
 
             photo:req.files.photo
-                ? req.files.photo[0].filename
+                ? req.files.photo[0].path
                 : ""
 
         })
@@ -503,7 +541,7 @@ app.get("/homeemployer",verify,function(req,res){
 app.post(
     "/portfolio",
     verify,
-    upload.fields([
+    portfolioUpload.fields([
         {name:"resume",maxCount:1},
         {name:"projects",maxCount:10},
         {name:"certificates",maxCount:10},
@@ -573,24 +611,24 @@ app.post(
         }
 
         if(req.files.resume && req.files.resume.length>0){
-            update.resume=req.files.resume[0].filename
+            update.resume=req.files.resume[0].path
         }
 
         if(req.files.projects && req.files.projects.length>0){
             update.projects=req.files.projects.map(function(item){
-                return item.filename
+                return item.path
             })
         }
 
         if(req.files.certificates && req.files.certificates.length>0){
             update.certificates=req.files.certificates.map(function(item){
-                return item.filename
+                return item.path
             })
         }
 
         if(req.files.samples && req.files.samples.length>0){
             update.samples=req.files.samples.map(function(item){
-                return item.filename
+                return item.path
             })
         }
 
@@ -837,7 +875,7 @@ app.post("/createpost",verify,upload.single("photo"),function(req,res){
         postData.content=req.body.content
 
         if(req.file){
-            postData.photo="/uploads/"+req.file.filename
+            postData.photo=req.file.path
         }
 
     }
