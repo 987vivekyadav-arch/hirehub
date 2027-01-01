@@ -4,6 +4,8 @@ import mongoose from "mongoose"
 import dotenv from "dotenv"
 import jwt from "jsonwebtoken"
 import multer from "multer"
+import path from "path"
+import { fileURLToPath } from "url"
 import verify from "./verify.js"
 
 import UsersModel from "./users.js"
@@ -29,6 +31,9 @@ import FollowModel from "./follow.js"
 import CommentModel from "./comment.js"
 
 
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
+
 const app=express()
 
 dotenv.config()
@@ -38,9 +43,10 @@ mongoose.connect(process.env.MONGO_URI)
 
 app.use(express.json())
 app.use(cors())
-app.use("/uploads",express.static("uploads"))
 
-const upload=multer({dest:"uploads/"})
+app.use("/uploads",express.static(path.join(__dirname,"uploads")))
+
+const upload=multer({dest:path.join(__dirname,"uploads/")})
 
 
 /* GET ACCOUNT DETAILS */
