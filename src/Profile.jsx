@@ -90,8 +90,17 @@ setGrade(data.grade || "");
 
 setWorkExperiences(data.workexperiences || []);
 
-setCoverUrl(data.cover ? "https://hirehub-wvfe.onrender.com/uploads/"+data.cover : "");
-setPhotoUrl(data.photo ? "https://hirehub-wvfe.onrender.com/uploads/"+data.photo : "");
+setCoverUrl(data.cover
+    ? data.cover.startsWith("http")
+        ? data.cover
+        : "https://hirehub-wvfe.onrender.com/uploads/"+data.cover
+    : "");
+
+setPhotoUrl(data.photo
+    ? data.photo.startsWith("http")
+        ? data.photo
+        : "https://hirehub-wvfe.onrender.com/uploads/"+data.photo
+    : "");
 
 })
 .catch(function(error){
