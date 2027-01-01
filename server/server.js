@@ -376,6 +376,8 @@ app.get("/home",verify,function(req,res){
             return res.json({message:"profile not found"})
         }
 
+        const jobKeyword=typeof profile.job==="string"?profile.job.trim().split("")[0]:"";
+
         return JobModel.find({
             job:{
                 $regex:profile.job.split("")[0],
