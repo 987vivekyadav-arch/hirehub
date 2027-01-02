@@ -5,11 +5,27 @@ import { useNavigate } from "react-router-dom";
 
 function FindJob() {
 
-const navigate=useNavigate()
+    const navigate = useNavigate();
 
     const [jobs, setJobs] = React.useState([]);
     const [companies, setCompanies] = React.useState([]);
     const [search, setSearch] = React.useState("");
+
+    // IMAGE URL HELPER
+
+    function getImageUrl(image) {
+
+        if (!image) {
+            return "";
+        }
+
+        if (image.startsWith("http://") || image.startsWith("https://")) {
+            return image;
+        }
+
+        return "https://hirehub-wvfe.onrender.com/uploads/" + image;
+    }
+
 
     useEffect(function() {
 
@@ -55,7 +71,6 @@ const navigate=useNavigate()
 
             <div className="findjob-header">
                 <div>
-                  
                     <h1>Find Jobs</h1>
                     <p>Discover opportunities and find your next career.</p>
                 </div>
@@ -83,17 +98,18 @@ const navigate=useNavigate()
 
                 {filteredJobs.map(function(item) {
 
-
                     const companydata = companies.find(function(company) {
                         return company.company === item.company;
                     });
 
                     return (
 
-                        <div className="findjob-card" key={item._id}
-                        onClick={function(){
-                            navigate("/jobdetail/"+item._id)
-                        }}
+                        <div
+                            className="findjob-card"
+                            key={item._id}
+                            onClick={function() {
+                                navigate("/jobdetail/" + item._id);
+                            }}
                         >
 
                             {/* COMPANY COVER */}
@@ -102,17 +118,12 @@ const navigate=useNavigate()
 
                                 {companydata && companydata.cover && (
                                     <img
-                                        src={"https://hirehub-wvfe.onrender.com/uploads/" + companydata.cover}
+                                        src={getImageUrl(companydata.cover)}
                                         alt="Company Cover"
                                     />
                                 )}
 
                             </div>
-
-
-                            {/* SAVE BUTTON */}
-
-                           
 
 
                             {/* COMPANY LOGO AND JOB TITLE */}
@@ -124,7 +135,7 @@ const navigate=useNavigate()
                                     {companydata && companydata.logo ? (
 
                                         <img
-                                            src={"https://hirehub-wvfe.onrender.com/uploads/" + companydata.logo}
+                                            src={getImageUrl(companydata.logo)}
                                             alt="Company Logo"
                                         />
 
@@ -146,23 +157,31 @@ const navigate=useNavigate()
                                     <p>{item.company || item.category}</p>
 
                                 </div>
- <button
-                                className="findjob-save"
-                                onClick={function(e) {
-                                    e.stopPropagation()
-                                    saveJobs(item._id.toString())
-                                    .then(function(data) {
-                                        console.log(data);
-                                        alert("Job saved successfully");
-                                    })
-                                    .catch(function(error) {
-                                        console.log(error);
-                                    });
 
-                                }}
-                            >
-                                
-                            </button>
+
+                                {/* SAVE BUTTON */}
+
+                                <button
+                                    className="findjob-save"
+                                    onClick={function(e) {
+
+                                        e.stopPropagation();
+
+                                        saveJobs(item._id.toString())
+                                        .then(function(data) {
+                                            console.log(data);
+                                            alert("Job saved successfully");
+                                        })
+                                        .catch(function(error) {
+                                            console.log(error);
+                                            alert("Could not save job");
+                                        });
+
+                                    }}
+                                >
+                                    ♡
+                                </button>
+
                             </div>
 
 
@@ -178,11 +197,6 @@ const navigate=useNavigate()
                             </div>
 
 
-                            {/* DESCRIPTION */}
-
-                            
-
-
                             {/* SALARY AND APPLY */}
 
                             <div className="findjob-card-bottom">
@@ -193,7 +207,9 @@ const navigate=useNavigate()
 
                                 <button
                                     className="findjob-apply"
-                                    onClick={function() {
+                                    onClick={function(e) {
+
+                                        e.stopPropagation();
 
                                         fetch("https://hirehub-wvfe.onrender.com/apply", {
                                             method: "POST",

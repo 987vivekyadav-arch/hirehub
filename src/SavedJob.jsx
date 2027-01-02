@@ -19,32 +19,61 @@ function SavedJob() {
     const [company, setCompany] = React.useState([]);
 
 
+    // IMAGE URL HELPER
 
-function DeleteSavedJob(id){
-    fetch("https://hirehub-wvfe.onrender.com/deletesavedjob",{
-        method:"POST",
-        headers:{"Content-Type":"application/json","Authorization":"Bearer "+localStorage.getItem("token")},
-        body:JSON.stringify({
-        deleteid:id
+    function getImageUrl(image) {
+
+        if (!image) {
+            return "";
+        }
+
+        if (image.startsWith("http://") || image.startsWith("https://")) {
+            return image;
+        }
+
+        return "https://hirehub-wvfe.onrender.com/uploads/" + image;
+    }
+
+
+    // DELETE SAVED JOB
+
+    function DeleteSavedJob(id) {
+
+        fetch("https://hirehub-wvfe.onrender.com/deletesavedjob", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + localStorage.getItem("token")
+            },
+            body: JSON.stringify({
+                deleteid: id
+            })
         })
-    })
-    .then(function(response){
-return response.json()
-    })
-     .then(function(data){
-    console.log(data)
+        .then(function(response) {
+            return response.json();
+        })
+        .then(function(data) {
 
-    const save=jobs.filter(function(item){
-       return item._id!==id
-    })
-    setJobs(save)
-    })
-}
+            console.log(data);
+
+            setJobs(function(previousJobs) {
+
+                return previousJobs.filter(function(item) {
+                    return item._id !== id;
+                });
+
+            });
+
+        })
+        .catch(function(error) {
+            console.log(error);
+            alert("Could not remove saved job");
+        });
+
+    }
 
 
-
-
-
+    // GET SAVED JOBS
 
     useEffect(function() {
 
@@ -58,10 +87,12 @@ return response.json()
             return response.json();
         })
         .then(function(data) {
+
             console.log(data);
 
             setJobs(data.jobs || []);
             setCompany(data.company || []);
+
         })
         .catch(function(error) {
             console.log(error);
@@ -69,7 +100,9 @@ return response.json()
 
     }, []);
 
+
     return (
+
         <div className="savedjob-page">
 
             <div className="savedjob-header">
@@ -86,11 +119,10 @@ return response.json()
 
             </div>
 
+
             <div className="savedjob-summary">
 
-                <div className="savedjob-summary-icon"
-                
-                >
+                <div className="savedjob-summary-icon">
                     <FaHeart />
                 </div>
 
@@ -100,6 +132,7 @@ return response.json()
                 </div>
 
             </div>
+
 
             {jobs.length === 0 ? (
 
@@ -138,12 +171,14 @@ return response.json()
                                 }}
                             >
 
+                                {/* COMPANY COVER */}
+
                                 <div className="savedjob-cover">
 
                                     {companydata && companydata.cover ? (
 
                                         <img
-                                            src={"https://hirehub-wvfe.onrender.com/uploads/" + companydata.cover}
+                                            src={getImageUrl(companydata.cover)}
                                             alt="Company Cover"
                                         />
 
@@ -155,14 +190,17 @@ return response.json()
 
                                 </div>
 
+
                                 <div className="savedjob-card-top">
+
+                                    {/* COMPANY LOGO */}
 
                                     <div className="savedjob-company-icon">
 
                                         {companydata && companydata.logo ? (
 
                                             <img
-                                                src={"https://hirehub-wvfe.onrender.com/uploads/" + companydata.logo}
+                                                src={getImageUrl(companydata.logo)}
                                                 alt="Company Logo"
                                             />
 
@@ -174,6 +212,7 @@ return response.json()
 
                                     </div>
 
+
                                     <div className="savedjob-title">
 
                                         <h2>{item.job}</h2>
@@ -181,20 +220,26 @@ return response.json()
 
                                     </div>
 
-                                    <div className="savedjob-card-heart"
-                                    onClick={function(e){
-                                        e.stopPropagation()
-                                        DeleteSavedJob(item._id)
-                                    }}
+
+                                    {/* REMOVE SAVED JOB */}
+
+                                    <div
+                                        className="savedjob-card-heart"
+                                        onClick={function(e) {
+                                            e.stopPropagation();
+                                            DeleteSavedJob(item._id);
+                                        }}
                                     >
                                         <FaHeart />
                                     </div>
 
                                 </div>
 
+
                                 <div className="savedjob-category">
                                     {item.category}
                                 </div>
+
 
                                 <div className="savedjob-details">
 
@@ -220,6 +265,7 @@ return response.json()
 
                                 </div>
 
+
                                 <div className="savedjob-card-footer">
 
                                     <span>
@@ -241,7 +287,9 @@ return response.json()
             )}
 
         </div>
+
     );
+
 }
 
 export default SavedJob;

@@ -43,6 +43,26 @@ function CompanyProfile() {
 
     const [message, setMessage] = React.useState("");
 
+    // IMAGE URL HELPER
+
+    function getImageUrl(image) {
+
+        if (!image) {
+            return "";
+        }
+
+        if (
+            image.startsWith("http://") ||
+            image.startsWith("https://")
+        ) {
+            return image;
+        }
+
+        return "https://hirehub-wvfe.onrender.com/uploads/" + image;
+
+    }
+
+
     // ADD HIGHLIGHT
 
     function addHighlight() {
@@ -53,6 +73,7 @@ function CompanyProfile() {
         }
 
     }
+
 
     // ADD TEAM MEMBER
 
@@ -74,6 +95,7 @@ function CompanyProfile() {
         }
 
     }
+
 
     // SAVE COMPANY PROFILE
 
@@ -143,6 +165,7 @@ function CompanyProfile() {
 
     }
 
+
     // GET COMPANY PROFILE
 
     useEffect(function() {
@@ -179,18 +202,24 @@ function CompanyProfile() {
                 setGithub(data.github || "");
                 setTelegram(data.telegram || "");
 
+                // CLOUDINARY OR OLD LOCAL COVER IMAGE
+
                 if (data.cover) {
-                    setCoverPreview("https://hirehub-wvfe.onrender.com/uploads/" + data.cover);
+                    setCoverPreview(getImageUrl(data.cover));
                 }
 
+                // CLOUDINARY OR OLD LOCAL LOGO
+
                 if (data.logo) {
-                    setLogoPreview("https://hirehub-wvfe.onrender.com/uploads/" + data.logo);
+                    setLogoPreview(getImageUrl(data.logo));
                 }
+
+                // CLOUDINARY OR OLD LOCAL GALLERY IMAGES
 
                 if (data.gall && data.gall.length > 0) {
 
                     setGallPreview(data.gall.map(function(file) {
-                        return "https://hirehub-wvfe.onrender.com/uploads/" + file;
+                        return getImageUrl(file);
                     }));
 
                 }
@@ -203,6 +232,7 @@ function CompanyProfile() {
         });
 
     }, []);
+
 
     return (
 
@@ -225,6 +255,7 @@ function CompanyProfile() {
                 </button>
 
             </div>
+
 
             {/* COVER IMAGE */}
 
@@ -259,6 +290,7 @@ function CompanyProfile() {
                 </label>
 
             </div>
+
 
             {/* COMPANY IDENTITY */}
 
@@ -295,6 +327,7 @@ function CompanyProfile() {
                 <span className="company-active-status">Active</span>
 
             </div>
+
 
             {/* TABS */}
 
@@ -346,6 +379,7 @@ function CompanyProfile() {
                 </button>
 
             </div>
+
 
             {/* COMPANY DETAILS */}
 
@@ -450,6 +484,7 @@ function CompanyProfile() {
 
                     </div>
 
+
                     <div className="company-right-column">
 
                         <div className="company-card company-logo-card">
@@ -502,6 +537,7 @@ function CompanyProfile() {
 
                         </div>
 
+
                         <div className="company-card">
 
                             <h3>Company Overview</h3>
@@ -522,6 +558,7 @@ function CompanyProfile() {
                         </div>
 
                     </div>
+
 
                     <div className="company-card company-highlights-card">
 
@@ -579,6 +616,7 @@ function CompanyProfile() {
                 </div>
 
             }
+
 
             {/* MEDIA AND GALLERY */}
 
@@ -669,6 +707,7 @@ function CompanyProfile() {
                 </div>
 
             }
+
 
             {/* TEAM */}
 
@@ -773,6 +812,7 @@ function CompanyProfile() {
                 </div>
 
             }
+
 
             {/* SOCIAL LINKS */}
 
@@ -886,6 +926,7 @@ function CompanyProfile() {
 
             }
 
+
             {/* VERIFICATION */}
 
             {active === "verification" &&
@@ -901,6 +942,7 @@ function CompanyProfile() {
                 </div>
 
             }
+
 
             {message !== "" &&
                 <p className="company-save-message">
