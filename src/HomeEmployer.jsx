@@ -11,6 +11,27 @@ function HomeEmployer(){
     const [activejobs,setActivejobs] = React.useState(0)
     const [applications,setApplications] = React.useState(0)
 
+
+    // IMAGE URL HELPER
+
+    function imageUrl(photo){
+
+        if(!photo){
+            return ""
+        }
+
+        if(photo.startsWith("http")){
+            return photo
+        }
+
+        if(photo.startsWith("/uploads/")){
+            return "https://hirehub-wvfe.onrender.com" + photo
+        }
+
+        return "https://hirehub-wvfe.onrender.com/uploads/" + photo
+    }
+
+
     useEffect(function(){
 
         fetch("https://hirehub-wvfe.onrender.com/homeemployer",{
@@ -98,7 +119,7 @@ function HomeEmployer(){
                     {company.cover && (
                         <img
                             className="employer-hero-image"
-                            src={"https://hirehub-wvfe.onrender.com/uploads/"+company.cover}
+                            src={imageUrl(company.cover)}
                             alt="Company cover"
                         />
                     )}
@@ -128,7 +149,7 @@ function HomeEmployer(){
 
                             <img
                                 className="employer-logo"
-                                src={"https://hirehub-wvfe.onrender.com/uploads/"+company.logo}
+                                src={imageUrl(company.logo)}
                                 alt="Company logo"
                             />
 

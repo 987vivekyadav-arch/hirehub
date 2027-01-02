@@ -10,6 +10,27 @@ function Home(){
     const [search,setSearch] = React.useState("");
     const [profile,setProfile] = React.useState({});
 
+
+    // IMAGE URL HELPER
+
+    function imageUrl(photo){
+
+        if(!photo){
+            return "";
+        }
+
+        if(photo.startsWith("http")){
+            return photo;
+        }
+
+        if(photo.startsWith("/uploads/")){
+            return "https://hirehub-wvfe.onrender.com" + photo;
+        }
+
+        return "https://hirehub-wvfe.onrender.com/uploads/" + photo;
+    }
+
+
     useEffect(function(){
 
         fetch("https://hirehub-wvfe.onrender.com/home",{
@@ -143,19 +164,17 @@ function Home(){
 
                         <img
                             className="home-avatar"
-                             onClick={function(){
+                            onClick={function(){
                                 navigate("/mysocial")
                             }}
-                            src={"https://hirehub-wvfe.onrender.com/uploads/"+profile.photo}
+                            src={imageUrl(profile.photo)}
                             alt="Profile"
-                          
                         />
 
                     ) : (
 
                         <span className="home-avatar">
                             {profile.name ? profile.name.charAt(0).toUpperCase() : "U"}
-                             
                         </span>
 
                     )}
@@ -177,7 +196,7 @@ function Home(){
 
                         <img
                             className="home-cover-photo"
-                            src={"https://hirehub-wvfe.onrender.com/uploads/"+profile.cover}
+                            src={imageUrl(profile.cover)}
                             alt="Profile cover"
                         />
 
@@ -230,7 +249,7 @@ function Home(){
 
                         <img
                             className="home-profile-photo"
-                            src={"https://hirehub-wvfe.onrender.com/uploads/"+profile.photo}
+                            src={imageUrl(profile.photo)}
                             alt="Profile"
                         />
 
@@ -282,8 +301,6 @@ function Home(){
 
             </div>
 
-
-        
 
             {/* LARGE QUICK ACTION ADVERTISEMENT CARDS */}
 
@@ -358,7 +375,8 @@ function Home(){
 
             </div>
 
-                {/* CATEGORIES */}
+
+            {/* CATEGORIES */}
 
             <div className="home-categories">
 
