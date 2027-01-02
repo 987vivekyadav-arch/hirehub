@@ -40,6 +40,26 @@ function SocialMedia(){
     const [likesByPost,setLikesByPost] = React.useState({})
 
 
+    // IMAGE URL HELPER
+
+    function getImageUrl(photo){
+
+        if(!photo){
+            return ""
+        }
+
+        if(photo.startsWith("http")){
+            return photo
+        }
+
+        if(photo.startsWith("/uploads/")){
+            return "https://hirehub-wvfe.onrender.com" + photo
+        }
+
+        return "https://hirehub-wvfe.onrender.com/uploads/" + photo
+    }
+
+
     // LOAD POSTS
 
     function loadPosts(){
@@ -365,11 +385,7 @@ function SocialMedia(){
             return ""
         }
 
-        if(profile.photo.startsWith("http")){
-            return profile.photo
-        }
-
-        return "https://hirehub-wvfe.onrender.com/uploads/" + profile.photo
+        return getImageUrl(profile.photo)
     }
 
 
@@ -709,6 +725,9 @@ function SocialMedia(){
                                                         onClick={function(){
                                                             navigate("/postdetails/"+item.userid)
                                                         }}
+                                                        onError={function(e){
+                                                            e.target.style.display = "none"
+                                                        }}
                                                     />
                                                     :
                                                     <span>
@@ -790,11 +809,16 @@ function SocialMedia(){
                                         {item.type === "photo" &&
                                             <div className="feed-post-content">
                                                 <p>{item.content}</p>
+
                                                 {item.photo &&
                                                     <img
                                                         className="feed-post-image"
-                                                        src={"https://hirehub-wvfe.onrender.com" + item.photo}
+                                                        src={getImageUrl(item.photo)}
                                                         alt="Post"
+                                                        onError={function(e){
+                                                            console.log("Post image failed:",item.photo)
+                                                            e.target.style.display = "none"
+                                                        }}
                                                     />
                                                 }
                                             </div>
