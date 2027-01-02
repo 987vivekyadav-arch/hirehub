@@ -86,8 +86,7 @@ const portfolioStorage=new CloudinaryStorage({
 const portfolioUpload=multer({storage:portfolioStorage})
 
 
-
-/* GET ACCOUNT DETAILS */
+// GET ACCOUNT DETAILS
 
 function getUserDetails(userid){
 
@@ -235,8 +234,6 @@ app.get("/companyprofile",verify,function(req,res){
 
 // PROFILE POST
 
-// PROFILE POST
-
 app.post(
     "/profile",
     verify,
@@ -256,43 +253,36 @@ app.post(
 
             workexperiences:JSON.parse(req.body.workexperiences || "[]")
 
-        };
-
-        // Update images only when a new image is uploaded
+        }
 
         if(req.files.cover){
-            profileData.cover = req.files.cover[0].path;
+            profileData.cover = req.files.cover[0].path
         }
 
         if(req.files.photo){
-            profileData.photo = req.files.photo[0].path;
+            profileData.photo = req.files.photo[0].path
         }
 
         ProfileModel.findOneAndUpdate(
             {userid:req.userid},
-
             {$set:profileData},
-
             {new:true,upsert:true}
-
         )
         .then(function(data){
 
-            console.log("SAVED PROFILE:",data);
-
-            res.json(data);
+            console.log("SAVED PROFILE:",data)
+            res.json(data)
 
         })
         .catch(function(error){
 
-            console.log(error);
+            console.log(error)
+            res.status(500).json({message:error.message})
 
-            res.status(500).json({message:error.message});
-
-        });
+        })
 
     }
-);
+)
 
 
 // PROFILE GET
@@ -432,7 +422,7 @@ app.post("/apply",verify,function(req,res){
 })
 
 
-// HOME - EMPLOYEE
+// HOME - EMPLOYEE (FIXED)
 
 app.get("/home",verify,function(req,res){
 
@@ -440,14 +430,20 @@ app.get("/home",verify,function(req,res){
     .then(function(profile){
 
         if(!profile){
-            return res.json({message:"profile not found"})
+            return res.json({
+                message:"profile not found",
+                data:[],
+                profile:null
+            })
         }
 
-        const jobKeyword=typeof profile.job==="string"?profile.job.trim().split("")[0]:"";
+        const jobKeyword = typeof profile.job === "string"
+            ? profile.job.trim().split(" ")[0]
+            : ""
 
         return JobModel.find({
             job:{
-                $regex:profile.job.split("")[0],
+                $regex:jobKeyword || ".*",
                 $options:"i"
             }
         })
@@ -465,7 +461,13 @@ app.get("/home",verify,function(req,res){
 
     })
     .catch(function(error){
-        res.status(500).json({message:error.message})
+
+        console.log("HOME ERROR:",error)
+
+        res.status(500).json({
+            message:error.message
+        })
+
     })
 
 })
@@ -1703,57 +1705,59 @@ app.post("/editmanagejob",verify,function(req,res){
 })
 
 
-app.get("/postdetails/:id", verify, function(req, res) {
+// POST DETAILS
 
-    const userid = req.params.id
+app.get("/postdetails/:id",verify,function(req,res){
+
+    const userid=req.params.id
 
     UsersModel.findById(userid)
-    .then(function(user) {
+    .then(function(user){
 
-        if(!user) {
+        if(!user){
             return res.status(404).json({
-                message: "User not found"
+                message:"User not found"
             })
         }
 
         return Promise.all([
 
             ProfileModel.findOne({
-                userid: userid
+                userid:userid
             }),
 
             CompanyModel.findOne({
-                userid: userid
+                userid:userid
             }),
 
             CompanySocialModel.find({
-                userid: userid
-            }).sort({ createdAt: -1 })
+                userid:userid
+            }).sort({createdAt:-1})
 
         ])
-        .then(function(data) {
+        .then(function(data){
 
             res.json({
 
-                status: user.status || "",
+                status:user.status || "",
 
-                profile: data[0] || {},
+                profile:data[0] || {},
 
-                company: data[1] || {},
+                company:data[1] || {},
 
-                social: data[2] || []
+                social:data[2] || []
 
             })
 
         })
 
     })
-    .catch(function(error) {
+    .catch(function(error){
 
-        console.log("POST DETAILS ERROR:", error)
+        console.log("POST DETAILS ERROR:",error)
 
         res.status(500).json({
-            message: "Could not load user details"
+            message:"Could not load user details"
         })
 
     })
@@ -1761,11 +1765,10 @@ app.get("/postdetails/:id", verify, function(req, res) {
 })
 
 
-
 // START SERVER
 
-const PORT=process.env.PORT||5000;
+const PORT=process.env.PORT||5000
 
 app.listen(PORT,function(){
-    console.log("HireHub server running on port 5000")
+    console.log("HireHub server running on port "+PORT)
 })
