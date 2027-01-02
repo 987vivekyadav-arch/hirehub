@@ -235,6 +235,8 @@ app.get("/companyprofile",verify,function(req,res){
 
 // PROFILE POST
 
+// PROFILE POST
+
 app.post(
     "/profile",
     verify,
@@ -244,32 +246,53 @@ app.post(
     ]),
     function(req,res){
 
-        ProfileModel.create({
+        const profileData = {
 
             ...req.body,
+
             userid:req.userid,
+
             skills:JSON.parse(req.body.skills || "[]"),
-            workexperiences:JSON.parse(req.body.workexperiences || "[]"),
 
-            cover:req.files.cover
-                ? req.files.cover[0].path
-                : "",
+            workexperiences:JSON.parse(req.body.workexperiences || "[]")
 
-            photo:req.files.photo
-                ? req.files.photo[0].path
-                : ""
+        };
 
-        })
+        // Update images only when a new image is uploaded
+
+        if(req.files.cover){
+            profileData.cover = req.files.cover[0].path;
+        }
+
+        if(req.files.photo){
+            profileData.photo = req.files.photo[0].path;
+        }
+
+        ProfileModel.findOneAndUpdate(
+            {userid:req.userid},
+
+            {$set:profileData},
+
+            {new:true,upsert:true}
+
+        )
         .then(function(data){
-            console.log(data)
-            res.json(data)
+
+            console.log("SAVED PROFILE:",data);
+
+            res.json(data);
+
         })
         .catch(function(error){
-            res.status(500).json({message:error.message})
-        })
+
+            console.log(error);
+
+            res.status(500).json({message:error.message});
+
+        });
 
     }
-)
+);
 
 
 // PROFILE GET
